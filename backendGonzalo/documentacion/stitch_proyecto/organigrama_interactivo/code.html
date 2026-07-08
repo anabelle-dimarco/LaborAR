@@ -1,0 +1,361 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .org-line-v {
+            width: 2px;
+            background-color: var(--outline-variant);
+            margin: 0 auto;
+        }
+        .org-line-h {
+            height: 2px;
+            background-color: var(--outline-variant);
+            position: absolute;
+            top: 0;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c7c4d7",
+                        "surface-bright": "#fcf9f8",
+                        "surface-dim": "#dcd9d9",
+                        "surface-variant": "#e5e2e1",
+                        "tertiary-fixed-dim": "#ffb77d",
+                        "surface-tint": "#494bd6",
+                        "on-tertiary-fixed": "#2f1500",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "primary": "#4648d4",
+                        "tertiary-fixed": "#ffdcc3",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-container-high": "#eae7e7",
+                        "secondary-fixed": "#7ffc97",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#002109",
+                        "tertiary-container": "#b15f00",
+                        "secondary": "#006e2d",
+                        "on-secondary-fixed-variant": "#005320",
+                        "surface-container-highest": "#e5e2e1",
+                        "inverse-surface": "#303030",
+                        "surface": "#fcf9f8",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-background": "#1b1b1c",
+                        "outline": "#767586",
+                        "on-surface": "#1b1b1c",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#7cf994",
+                        "surface-container": "#f0eded",
+                        "secondary-fixed-dim": "#62df7d",
+                        "on-surface-variant": "#464554",
+                        "primary-fixed": "#e1e0ff",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "inverse-primary": "#c0c1ff",
+                        "on-secondary-container": "#007230",
+                        "tertiary": "#8d4b00",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "background": "#fcf9f8",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#6063ee",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#07006c",
+                        "on-primary-container": "#fffbff",
+                        "on-tertiary-fixed-variant": "#6e3900"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "240px",
+                        "container-padding": "2rem",
+                        "stack-lg": "1.5rem",
+                        "stack-md": "1rem",
+                        "stack-sm": "0.5rem",
+                        "gutter": "1rem"
+                    },
+                    "fontFamily": {
+                        "kpi-value": ["Syne"],
+                        "headline-xl": ["Syne"],
+                        "headline-lg": ["Syne"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Syne"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "kpi-value": ["36px", {"lineHeight": "1", "fontWeight": "700"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width bg-surface-container-low dark:bg-surface-container-lowest flex flex-col border-r border-outline-variant">
+<div class="p-6">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">LaborAR</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">Enterprise HR</p>
+</div>
+<nav class="flex-1 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary-container/10 border-l-4 border-primary scale-[0.99] transition-transform" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md text-body-md">Employees</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-body-md text-body-md">Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-md text-body-md">Payroll</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant">
+<img alt="Avatar" class="w-full h-full object-cover" data-alt="A professional studio portrait of a confident executive male in his early 40s wearing a tailored navy blazer and a crisp white shirt. The lighting is soft and high-key, set against a warm beige background that matches a premium enterprise UI palette. The image has a clean, high-resolution aesthetic suitable for a corporate profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH8e4DYW-ti0jGxTEgg5pHFtzsyrSz2insaVt8G5JsDZ1BcTkxwc3s0CLoAIqUy_-1ti8-NZQcVQiFjaIAKFhtRujATGNqmWJtSkBeaMbpc3_2HYJQKeZtTuaxO8P_PeAXc1t17MvWSPJQVQPOiovGfRi3D_uMv0mLqicicIjcdlC-wWKpDiBeaRAIN8u9MNCTkdz-5bFOb4R3NzTShN9vH0kj9coFSpdRGI4ltUQavljLFB1S8jPVDVtVH-iCAvdU0ZUQR8_0rQ">
+</div>
+<div>
+<p class="font-body-sm text-body-sm font-bold">Admin User</p>
+<p class="text-[10px] uppercase tracking-wider text-on-surface-variant">Super Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-sidebar-width flex flex-col min-h-screen">
+<!-- TopNavBar (Shared Component) -->
+<header class="flex justify-between items-center h-16 px-gutter bg-surface border-b border-outline-variant sticky top-0 z-30">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary font-body-sm text-body-sm" placeholder="Buscar empleados..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-surface-container-high transition-colors">
+<span class="font-label-caps text-label-caps">ESPAÑOL</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</header>
+<!-- Page Header & Filters -->
+<section class="p-8 pb-4">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Organigrama Interactivo</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Visualiza la estructura jerárquica de LaborAR</p>
+</div>
+<div class="flex gap-2">
+<button class="px-6 py-2 bg-primary text-on-primary rounded-lg font-body-sm text-body-sm font-bold shadow-sm hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">share</span>
+                        Exportar Estructura
+                    </button>
+</div>
+</div>
+<!-- Filters Area -->
+<div class="flex items-center gap-4 bg-surface-container-low p-4 rounded-xl border border-outline-variant">
+<span class="font-label-caps text-label-caps text-on-surface-variant">FILTRAR POR ÁREA:</span>
+<div class="flex gap-2"><button class="px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-caps text-label-caps border border-primary/20">TODOS</button><button class="px-4 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-caps text-label-caps hover:bg-outline-variant/30 transition-colors">MARKETING</button><button class="px-4 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-caps text-label-caps hover:bg-outline-variant/30 transition-colors">RRHH</button><button class="px-4 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-caps text-label-caps hover:bg-outline-variant/30 transition-colors">BIENESTAR</button><button class="px-4 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-caps text-label-caps hover:bg-outline-variant/30 transition-colors">TECNOLOGÍA</button></div>
+<div class="ml-auto flex items-center gap-2 text-on-surface-variant"><button class="px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-caps text-label-caps border border-primary/20">TODOS</button><button class="px-4 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-caps text-label-caps hover:bg-outline-variant/30 transition-colors">MARKETING</button><button class="px-4 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-caps text-label-caps hover:bg-outline-variant/30 transition-colors">RRHH</button><button class="px-4 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-caps text-label-caps hover:bg-outline-variant/30 transition-colors">BIENESTAR</button><button class="px-4 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-caps text-label-caps hover:bg-outline-variant/30 transition-colors">TECNOLOGÍA</button></div>
+</div>
+</section>
+<!-- Org Chart Canvas -->
+<section class="flex-1 overflow-auto p-8 bg-[#fbfbfb]">
+<div class="min-w-[1000px] flex flex-col items-center">
+<!-- Level 1: Dirección -->
+<div class="mb-12 relative flex flex-col items-center">
+<div class="group cursor-pointer bg-surface border-2 border-primary rounded-xl p-4 w-72 shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl relative z-10">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-lg overflow-hidden border border-outline-variant">
+<img alt="CEO" class="w-full h-full object-cover" data-alt="A professional close-up of a senior executive woman in an elegant charcoal business suit. She is smiling confidently in a bright, modern corporate office environment with floor-to-ceiling windows. The color palette is sophisticated with soft whites and deep navy tones, maintaining a high-end enterprise aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ_V9I9UB9hK1JjzJEVU6tg1waEKpLbJh_CCUJhp5x4Wykf9_AcIdTlwkY_1PpkNITPHIUyYsohrMkPx2OlE5A5LpC0CdnqwEfcW9D03CEL4jCOqcu_pf_wt3Wxv7G7TWbI_3CCAp4wEyokBgtggi-JPYI6GlAkLLp42AVx8fyGJb6qxlX5TcO9W1QbslzDyRFC-1X9FgOq_oReiz3Xwp9uqCGR9voEDihgskt_mLJpbuG7sKPMcBLKnEQvz90pZb_LpyByLDjpQ">
+</div>
+<div>
+<h4 class="font-headline-md text-body-lg font-bold text-on-surface">Elena Rodriguez</h4><p class="text-body-sm text-on-surface-variant mt-1 leading-tight">Liderazgo estratégico y visión corporativa global.</p>
+<p class="font-label-caps text-[10px] text-primary tracking-widest uppercase">Directora General</p>
+<div class="flex gap-1 mt-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-caps text-[9px] text-on-surface-variant">ACTIVO</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Vertical Line Down -->
+<div class="org-line-v h-12"></div>
+</div>
+<!-- Level 2: Supervisores -->
+<div class="mb-12 relative w-full">
+<!-- Connecting Horizontal Line -->
+<div class="org-line-h w-2/3 left-[16.6%] top-0"></div>
+<div class="grid grid-cols-3 gap-8 justify-items-center relative">
+<!-- Supervisor 1 -->
+<div class="flex flex-col items-center">
+<div class="org-line-v h-8 -mt-8"></div>
+<div class="group cursor-pointer bg-surface border border-outline-variant rounded-xl p-4 w-64 shadow-md transition-all hover:border-primary hover:shadow-lg">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden">
+<img alt="Sup 1" class="w-full h-full object-cover" data-alt="A medium shot of a mid-thirties male supervisor in a business casual outfit, leaning against a clean white wall in a sunlit office space. The image follows a corporate and modern style, utilizing a bright and warm off-white neutral palette. The mood is approachable and professional, with high-quality soft lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPFDQH5USFLFheNJTALBmrlEsr3QmzmiUqv3FKyXoI6nljkYlBVSPIo_LNZUA7edLkPyrzzms5pyd2PRHoIxj1Dl9j-Q1gSxzw404sH1-uox3HhVuPTb0bHbZQMBetX6mAsRPn4A7ZXmBZOBIvMBum2aEqsN3Kj1SQgSnedNi1Wk6DUmgnozgApCGXb03Urj-eqWY8-LMXg6r5lw2vuKSt86REKIT2a6zL7uBflvQFMx6HMAVImOVyKQpkYDG4LMYAC5DUFidsZA">
+</div>
+<div>
+<h5 class="font-body-md text-body-md font-bold text-on-surface">Marcos Silva</h5><p class="text-[11px] text-on-surface-variant mt-0.5">Optimización de procesos y logística interna.</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Sup. Operaciones</p>
+</div>
+</div>
+</div>
+<div class="org-line-v h-12"></div>
+</div>
+<!-- Supervisor 2 -->
+<div class="flex flex-col items-center">
+<div class="org-line-v h-8 -mt-8"></div>
+<div class="group cursor-pointer bg-surface border border-outline-variant rounded-xl p-4 w-64 shadow-md transition-all hover:border-primary hover:shadow-lg">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden">
+<img alt="Sup 2" class="w-full h-full object-cover" data-alt="A professional studio portrait of a focused woman in her late 30s with glasses, representing a commercial supervisor. She is wearing a modern blazer in a minimalist office setting. The lighting is crisp and clean, reflecting a high-performance enterprise environment with a palette of obsidian and pristine whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApZdAcqEUuGHMMtVhubsm63Gt8qppynSx8XJwmcHvt1ffoSh06gPeUTrP7bGoIOpWbHvk_Cb8joRRuWzLZZIQ_N6Oei0gLS8kJnrLZol2hYiCs3k3pV-q45rAu0AiwOzA4dlGHjZe3FQuuDZAUOaP99JOHUmDt-mGKTmGWqlHdXyj_4jR1nb7IK4Ejk-0gfkO1BbftURcacsZDm0oXKyhWCcXd65IpGXrA6C2A9Zd6OkjavRoF5v-ovpFSPT75ei326E3HgNxZCw">
+</div>
+<div>
+<h5 class="font-body-md text-body-md font-bold text-on-surface">Ana Beltrán</h5><p class="text-[11px] text-on-surface-variant mt-0.5">Estrategia de ventas y expansión de mercado.</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Sup. Comercial</p>
+</div>
+</div>
+</div>
+<div class="org-line-v h-12"></div>
+</div>
+<!-- Supervisor 3 -->
+<div class="flex flex-col items-center">
+<div class="org-line-v h-8 -mt-8"></div>
+<div class="group cursor-pointer bg-surface border border-outline-variant rounded-xl p-4 w-64 shadow-md transition-all hover:border-primary hover:shadow-lg">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden">
+<img alt="Sup 3" class="w-full h-full object-cover" data-alt="A professional portrait of a tech-savvy supervisor in his early 40s, wearing a smart casual sweater. He is positioned in a creative tech hub with soft bokeh background lights. The aesthetic is clean and structured, emphasizing reliability and cutting-edge efficiency with a warm neutral light-mode color scheme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSoLOdPb-0kDBitBjmgHrPX2SSzM4nqHS0fX_H0O-RnyZJnhx08Jn-U5pq6E8s-d13OH-MEiP7WvibyMiW4SIqpzRHbLmGqHkhiKjur179qynMuHm-_WlZmNshk3jQ3vzgYwbKzvwKz5HwglbOWTNTQMAlDaGhUVqR4sxg7F4Uq6fmjytMUnt8TssusAd_-Vn4ySDrv91-v3SM_cYBmYkZksrlNdI9ELgx2itIMBfP9-kBFrGCxk4lQjonQBu0Qb5D0W2D6C9XsQ">
+</div>
+<div>
+<h5 class="font-body-md text-body-md font-bold text-on-surface">Javier Ortiz</h5><p class="text-[11px] text-on-surface-variant mt-0.5">Innovación tecnológica e infraestructura IT.</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Sup. Tecnología</p>
+</div>
+</div>
+</div>
+<div class="org-line-v h-12"></div>
+</div>
+</div>
+</div>
+<!-- Level 3: Asesores -->
+<div class="w-full grid grid-cols-3 gap-8"><!-- Marketing Sub-areas --><div class="flex flex-col items-center gap-6"><div class="org-line-h w-1/2 top-0 bg-outline-variant"></div><div class="flex flex-col gap-4 w-full"><div class="group cursor-pointer bg-surface-container-low border border-outline-variant/50 rounded-lg p-3 mx-auto w-56 flex items-center gap-3 hover:bg-surface-container transition-all"><div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center"><span class="material-symbols-outlined text-primary">campaign</span></div><div class="overflow-hidden"><h6 class="font-body-sm text-body-sm font-bold truncate">Contenidos</h6><p class="text-[9px] text-on-surface-variant font-label-caps uppercase truncate">Sub-área Marketing</p></div></div><div class="group cursor-pointer bg-surface-container-low border border-outline-variant/50 rounded-lg p-3 mx-auto w-56 flex items-center gap-3 hover:bg-surface-container transition-all"><div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center"><span class="material-symbols-outlined text-primary">trending_up</span></div><div class="overflow-hidden"><h6 class="font-body-sm text-body-sm font-bold truncate">Performance</h6><p class="text-[9px] text-on-surface-variant font-label-caps uppercase truncate">Sub-área Marketing</p></div></div><div class="group cursor-pointer bg-surface-container-low border border-outline-variant/50 rounded-lg p-3 mx-auto w-56 flex items-center gap-3 hover:bg-surface-container transition-all"><div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center"><span class="material-symbols-outlined text-primary">rocket_launch</span></div><div class="overflow-hidden"><h6 class="font-body-sm text-body-sm font-bold truncate">Growth</h6><p class="text-[9px] text-on-surface-variant font-label-caps uppercase truncate">Sub-área Marketing</p></div></div></div></div><!-- RRHH Sub-areas --><div class="flex flex-col items-center gap-6"><div class="org-line-h w-1/2 top-0 bg-outline-variant"></div><div class="flex flex-col gap-4 w-full"><div class="group cursor-pointer bg-surface-container-low border border-outline-variant/50 rounded-lg p-3 mx-auto w-56 flex items-center gap-3 hover:bg-surface-container transition-all"><div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center"><span class="material-symbols-outlined text-secondary">person_search</span></div><div class="overflow-hidden"><h6 class="font-body-sm text-body-sm font-bold truncate">Reclutamiento</h6><p class="text-[9px] text-on-surface-variant font-label-caps uppercase truncate">Sub-área RRHH</p></div></div><div class="group cursor-pointer bg-surface-container-low border border-outline-variant/50 rounded-lg p-3 mx-auto w-56 flex items-center gap-3 hover:bg-surface-container transition-all"><div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center"><span class="material-symbols-outlined text-secondary">diversity_3</span></div><div class="overflow-hidden"><h6 class="font-body-sm text-body-sm font-bold truncate">Cultura</h6><p class="text-[9px] text-on-surface-variant font-label-caps uppercase truncate">Sub-área RRHH</p></div></div><div class="group cursor-pointer bg-surface-container-low border border-outline-variant/50 rounded-lg p-3 mx-auto w-56 flex items-center gap-3 hover:bg-surface-container transition-all"><div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center"><span class="material-symbols-outlined text-secondary">description</span></div><div class="overflow-hidden"><h6 class="font-body-sm text-body-sm font-bold truncate">Administración</h6><p class="text-[9px] text-on-surface-variant font-label-caps uppercase truncate">Sub-área RRHH</p></div></div></div></div><!-- Bienestar Académico Sub-areas --><div class="flex flex-col items-center gap-6"><div class="org-line-h w-1/2 top-0 bg-outline-variant"></div><div class="flex flex-col gap-4 w-full"><div class="group cursor-pointer bg-surface-container-low border border-outline-variant/50 rounded-lg p-3 mx-auto w-56 flex items-center gap-3 hover:bg-surface-container transition-all"><div class="w-10 h-10 rounded-full bg-tertiary-container/10 flex items-center justify-center"><span class="material-symbols-outlined text-tertiary">support_agent</span></div><div class="overflow-hidden"><h6 class="font-body-sm text-body-sm font-bold truncate">Soporte Estudiantil</h6><p class="text-[9px] text-on-surface-variant font-label-caps uppercase truncate">Bienestar Académico</p></div></div><div class="group cursor-pointer bg-surface-container-low border border-outline-variant/50 rounded-lg p-3 mx-auto w-56 flex items-center gap-3 hover:bg-surface-container transition-all"><div class="w-10 h-10 rounded-full bg-tertiary-container/10 flex items-center justify-center"><span class="material-symbols-outlined text-tertiary">analytics</span></div><div class="overflow-hidden"><h6 class="font-body-sm text-body-sm font-bold truncate">Seguimiento Académico</h6><p class="text-[9px] text-on-surface-variant font-label-caps uppercase truncate">Bienestar Académico</p></div></div></div></div></div>
+</div>
+</section>
+<!-- Floating Info Panel (Appears on Click) -->
+<div class="fixed right-8 bottom-8 w-80 bg-surface border border-outline-variant rounded-xl shadow-2xl p-6 hidden translate-y-10 opacity-0 transition-all duration-300 z-50" id="info-panel">
+<div class="flex justify-between items-start mb-4">
+<div class="w-16 h-16 rounded-xl bg-surface-container-highest overflow-hidden border border-outline-variant">
+<img alt="Selected User" class="w-full h-full object-cover" id="panel-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgcng9IjgiIGZpbGw9IiNlOGVhZWQiLz48cGF0aCBkPSJNMTcwIDEzMCBsMzAgNDAgbDIwLTE1IGw0MCA1NSBIMTQweiIgZmlsbD0iI2JkYzFjNiIvPjxjaXJjbGUgY3g9IjI1MCIgY3k9IjEyMCIgcj0iMTgiIGZpbGw9IiNiZGMxYzYiLz48L3N2Zz4=">
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors" onclick="hidePanel()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface" id="panel-name">Nombre Apellido</h3>
+<p class="font-label-caps text-label-caps text-primary mb-4 uppercase" id="panel-role">Cargo Detallado</p>
+<div class="space-y-3 pt-4 border-t border-outline-variant">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">mail</span>
+<span class="font-body-sm text-body-sm">correo@laborar.com</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">call</span>
+<span class="font-body-sm text-body-sm">+34 900 123 456</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="font-body-sm text-body-sm">Madrid Office</span>
+</div>
+</div>
+<button class="w-full mt-6 py-2.5 bg-surface-container-highest text-on-surface font-bold rounded-lg hover:bg-outline-variant transition-colors text-body-sm">
+                Ver Expediente Completo
+            </button>
+</div>
+</main>
+<script>
+        function showPanel(name, role, imgSrc) {
+            const panel = document.getElementById('info-panel');
+            document.getElementById('panel-name').innerText = name;
+            document.getElementById('panel-role').innerText = role;
+            document.getElementById('panel-img').src = imgSrc;
+            
+            panel.classList.remove('hidden');
+            setTimeout(() => {
+                panel.classList.remove('translate-y-10', 'opacity-0');
+            }, 10);
+        }
+
+        function hidePanel() {
+            const panel = document.getElementById('info-panel');
+            panel.classList.add('translate-y-10', 'opacity-0');
+            setTimeout(() => {
+                panel.classList.add('hidden');
+            }, 300);
+        }
+
+        // Add event listeners to all org cards
+        document.querySelectorAll('.group.cursor-pointer').forEach(card => {
+            card.addEventListener('click', () => {
+                const name = card.querySelector('h4, h5, h6').innerText;
+                const role = card.querySelector('p').innerText;
+                const imgSrc = card.querySelector('img').src;
+                showPanel(name, role, imgSrc);
+            });
+        });
+
+        // Simple filter logic for visual feedback
+        document.querySelectorAll('.rounded-full[font-label-caps]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.rounded-full[font-label-caps]').forEach(b => {
+                    b.classList.remove('bg-primary-container', 'text-on-primary-container');
+                    b.classList.add('bg-surface-container-highest', 'text-on-surface-variant');
+                });
+                this.classList.remove('bg-surface-container-highest', 'text-on-surface-variant');
+                this.classList.add('bg-primary-container', 'text-on-primary-container');
+            });
+        });
+    </script>
+
+
+</body></html>

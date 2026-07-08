@@ -1,0 +1,597 @@
+<!DOCTYPE html><html class="light" lang="es" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Calendario de Tareas | LaborAR</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#006e2d",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "surface-container-high": "#eae7e7",
+                    "outline-variant": "#c7c4d7",
+                    "on-secondary-fixed": "#002109",
+                    "on-surface-variant": "#464554",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#1b1b1c",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#fcf9f8",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-tertiary-container": "#fffbff",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#005320",
+                    "primary": "#4648d4",
+                    "surface": "#fcf9f8",
+                    "primary-container": "#6063ee",
+                    "inverse-primary": "#c0c1ff",
+                    "surface-variant": "#e5e2e1",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary-fixed": "#07006c",
+                    "error": "#ba1a1a",
+                    "tertiary": "#8d4b00",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "outline": "#767586",
+                    "secondary-fixed": "#7ffc97",
+                    "on-primary-container": "#fffbff",
+                    "primary-fixed": "#e1e0ff",
+                    "surface-tint": "#494bd6",
+                    "tertiary-fixed": "#ffdcc3",
+                    "secondary-fixed-dim": "#62df7d",
+                    "tertiary-fixed-dim": "#ffb77d",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#6e3900",
+                    "on-background": "#1b1b1c",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-fixed": "#2f1500",
+                    "background": "#fcf9f8",
+                    "on-secondary-container": "#007230",
+                    "inverse-surface": "#303030",
+                    "surface-container": "#f0eded",
+                    "inverse-on-surface": "#f3f0ef",
+                    "tertiary-container": "#b15f00",
+                    "secondary-container": "#7cf994",
+                    "on-tertiary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "1rem",
+                    "stack-sm": "0.5rem",
+                    "sidebar-width": "240px",
+                    "gutter": "1rem",
+                    "stack-lg": "1.5rem",
+                    "container-padding": "2rem"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Syne"],
+                    "label-caps": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Syne"],
+                    "body-md": ["Inter"],
+                    "kpi-value": ["Syne"],
+                    "headline-xl": ["Syne"],
+                    "headline-lg": ["Syne"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "kpi-value": ["36px", {"lineHeight": "1", "fontWeight": "700"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body { background-color: #fcf9f8; color: #1b1b1c; -webkit-font-smoothing: antialiased; }
+      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+      .scrollbar-hide::-webkit-scrollbar { display: none; }
+      .calendar-grid { grid-template-columns: repeat(7, 1fr); }
+      .task-card { transition: transform 0.15s ease-out; }
+      .task-card:hover { transform: translateY(-2px); }
+      .drawer-overlay { background: rgba(0,0,0,0.4); backdrop-filter: blur(2px); }
+      .syne-font { font-family: 'Syne', sans-serif; }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-hidden">
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-screen w-[240px] bg-surface-container-low flex flex-col py-stack-lg z-50">
+<div class="px-6 mb-10">
+<h1 class="font-headline-md text-headline-md font-bold text-primary syne-font">LaborAR</h1>
+<p class="font-label-caps text-label-caps text-outline uppercase mt-1">Enterprise Logic</p>
+</div>
+<nav class="flex-grow overflow-y-auto space-y-1">
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">badge</span>
+<span class="font-body-md text-body-md">Empleados</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">event_available</span>
+<span class="font-body-md text-body-md">Asistencia</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">calendar_month</span>
+<span class="font-body-md text-body-md">Horarios</span>
+</a><a class="flex items-center px-6 py-3 border-l-4 border-primary bg-surface-container-high text-primary font-bold" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">event</span>
+<span class="font-body-md text-body-md">Calendario</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">inventory_2</span>
+<span class="font-body-md text-body-md">Recursos</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">account_tree</span>
+<span class="font-body-md text-body-md">Flujos</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">track_changes</span>
+<span class="font-body-md text-body-md">OKRs</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">school</span>
+<span class="font-body-md text-body-md">Cursos</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">admin_panel_settings</span>
+<span class="font-body-md text-body-md">Permisos</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<div class="p-4 bg-surface-container-high rounded-xl flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold">MR</div>
+<div>
+<p class="font-body-sm text-body-sm font-bold text-on-surface">Marcos Rivera</p>
+<p class="text-[11px] text-outline">Supervisor Senior</p>
+</div>
+</div>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">account_circle</span>
+<span class="font-body-md text-body-md">Perfil</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-error">logout</span>
+<span class="font-body-md text-body-md text-error">Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-240px)] h-16 bg-surface flex justify-between items-center px-gutter z-40 border-b border-outline-variant">
+<div class="flex items-center w-1/3">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container rounded-full border-none focus:ring-2 focus:ring-primary text-body-sm" placeholder="Buscar tareas, empleados..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors focus:ring-2 focus:ring-primary rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors focus:ring-2 focus:ring-primary rounded-full">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors focus:ring-2 focus:ring-primary rounded-full">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[240px] mt-16 p-stack-lg h-[calc(100vh-64px)] overflow-y-auto bg-background grid grid-cols-12 gap-gutter">
+<!-- Header Section -->
+<section class="col-span-12 flex items-center justify-between mb-2">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface syne-font">Calendario de Tareas</h2>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex items-center bg-surface-container-low border border-outline-variant px-3 py-1 rounded-lg">
+<button class="p-1 hover:bg-surface-container rounded transition-colors">
+<span class="material-symbols-outlined text-body-md">chevron_left</span>
+</button>
+<span class="px-4 font-headline-md text-headline-md text-primary min-w-[160px] text-center syne-font">Octubre 2023</span>
+<button class="p-1 hover:bg-surface-container rounded transition-colors">
+<span class="material-symbols-outlined text-body-md">chevron_right</span>
+</button>
+</div>
+<select class="bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2 text-body-sm focus:ring-primary focus:border-primary">
+<option>Todos los empleados</option>
+<option>Juan Delgado</option>
+<option>Marcos Rivera</option>
+<option>Sofía Valencia</option>
+</select>
+</div>
+</div>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-xl font-bold hover:opacity-90 transition-all shadow-lg shadow-primary/20" onclick="toggleDrawer()">
+<span class="material-symbols-outlined">add</span>
+<span class="">Nueva Tarea</span>
+</button>
+</section>
+<!-- Calendar Main Grid -->
+<section class="col-span-8 space-y-gutter">
+<div class="bg-surface border border-outline-variant rounded-[14px] overflow-hidden">
+<div class="grid grid-cols-7 border-b border-outline-variant bg-surface-container-low">
+<div class="py-3 text-center font-label-caps text-label-caps text-outline">LUN</div>
+<div class="py-3 text-center font-label-caps text-label-caps text-outline">MAR</div>
+<div class="py-3 text-center font-label-caps text-label-caps text-outline">MIÉ</div>
+<div class="py-3 text-center font-label-caps text-label-caps text-outline">JUE</div>
+<div class="py-3 text-center font-label-caps text-label-caps text-outline">VIE</div>
+<div class="py-3 text-center font-label-caps text-label-caps text-outline">SÁB</div>
+<div class="py-3 text-center font-label-caps text-label-caps text-outline">DOM</div>
+</div>
+<div class="grid grid-cols-7 calendar-grid auto-rows-[160px]">
+<!-- Septiembre (Reduced Opacity) -->
+<div class="p-2 border-r border-b border-outline-variant bg-surface-container-low/50 opacity-40">
+<span class="text-body-sm font-bold text-outline">25</span>
+</div>
+<div class="p-2 border-r border-b border-outline-variant bg-surface-container-low/50 opacity-40">
+<span class="text-body-sm font-bold text-outline">26</span>
+</div>
+<div class="p-2 border-r border-b border-outline-variant bg-surface-container-low/50 opacity-40">
+<span class="text-body-sm font-bold text-outline">27</span>
+</div>
+<div class="p-2 border-r border-b border-outline-variant bg-surface-container-low/50 opacity-40">
+<span class="text-body-sm font-bold text-outline">28</span>
+</div>
+<div class="p-2 border-r border-b border-outline-variant bg-surface-container-low/50 opacity-40">
+<span class="text-body-sm font-bold text-outline">29</span>
+</div>
+<div class="p-2 border-r border-b border-outline-variant bg-surface-container-low/50 opacity-40">
+<span class="text-body-sm font-bold text-outline">30</span>
+</div>
+<!-- Oct 1 -->
+<div class="p-2 border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">1</span>
+<div class="mt-2 space-y-1">
+<div class="task-card flex items-center gap-2 p-1.5 bg-surface-container-high rounded border-l-4 border-secondary cursor-pointer" style="transform: translateY(0px) scale(1);">
+<span class="text-[10px] font-bold truncate">Limpieza Local - J. Delgado</span>
+</div>
+</div>
+</div>
+<!-- Week 2 -->
+<div class="p-2 border-r border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">2</span>
+<div class="mt-2 space-y-1">
+<div class="task-card flex items-center gap-2 p-1.5 bg-surface-container-high rounded border-l-4 border-secondary cursor-pointer">
+<span class="text-[10px] font-bold truncate">Reporte Semanal - J. Delgado</span>
+</div>
+</div>
+</div>
+<div class="p-2 border-r border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">3</span>
+<div class="mt-2 space-y-1">
+<div class="task-card flex items-center gap-2 p-1.5 bg-surface-container-high rounded border-l-4 border-tertiary cursor-pointer">
+<span class="text-[10px] font-bold truncate">Capacitación - S. Valencia</span>
+</div>
+</div>
+</div>
+<div class="p-2 border-r border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">4</span>
+<div class="mt-2 space-y-1">
+<div class="task-card flex items-center gap-2 p-1.5 bg-surface-container-high rounded border-l-4 border-primary cursor-pointer" style="transform: translateY(0px) scale(1);">
+<span class="text-[10px] font-bold truncate">Mantenimiento IT - M. Rivera</span>
+</div>
+<div class="task-card flex items-center gap-2 p-1.5 bg-surface-container-high rounded border-l-4 border-tertiary cursor-pointer">
+<span class="text-[10px] font-bold truncate">Auditoría - F. Mendoza</span>
+</div>
+</div>
+</div>
+<div class="p-2 border-r border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">5</span>
+</div>
+<div class="p-2 border-r border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">6</span>
+<div class="mt-2 space-y-1">
+<div class="task-card flex items-center gap-2 p-1.5 bg-surface-container-high rounded border-l-4 border-secondary cursor-pointer">
+<span class="text-[10px] font-bold truncate">Cierre Quincenal - L. Guzmán</span>
+</div>
+</div>
+</div>
+<div class="p-2 border-r border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">7</span>
+</div>
+<div class="p-2 border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">8</span>
+</div>
+<!-- Week 3 (Oct 9-15) -->
+<div class="p-2 border-r border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">9</span>
+<div class="mt-2 space-y-1">
+<div class="task-card flex items-center gap-2 p-1.5 bg-surface-container-high rounded border-l-4 border-primary cursor-pointer">
+<span class="text-[10px] font-bold truncate">Stock Almacén - A. Morales</span>
+</div>
+</div>
+</div>
+<!-- Current Day Oct 10 -->
+<div class="p-2 border-r border-b border-outline-variant hover:bg-surface-container transition-colors ring-2 ring-inset ring-primary bg-primary/5">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary text-on-primary text-body-sm font-bold">10</span>
+<div class="mt-2 space-y-1">
+<div class="task-card flex items-center gap-2 p-1.5 bg-surface-container-high rounded border-l-4 border-primary cursor-pointer">
+<span class="text-[10px] font-bold truncate">Briefing Proyecto - A. Morales</span>
+</div>
+<div class="task-card flex items-center gap-2 p-1.5 bg-surface-container-high rounded border-l-4 border-error cursor-pointer">
+<span class="text-[10px] font-bold truncate">Cierre Caja - R. Castro</span>
+</div>
+<div class="task-card flex items-center gap-2 p-1.5 bg-surface-container-high rounded border-l-4 border-secondary cursor-pointer">
+<span class="text-[10px] font-bold truncate">Inventario - L. Guzmán</span>
+</div>
+</div>
+</div>
+<div class="p-2 border-r border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">11</span>
+<div class="mt-2 space-y-1">
+<div class="task-card flex items-center gap-2 p-1.5 bg-surface-container-high rounded border-l-4 border-tertiary cursor-pointer" style="transform: translateY(0px) scale(1);">
+<span class="text-[10px] font-bold truncate">Plan de Medios - L. Pineda</span>
+</div>
+</div>
+</div>
+<div class="p-2 border-r border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">12</span>
+</div>
+<div class="p-2 border-r border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">13</span>
+<div class="mt-2 space-y-1">
+<div class="task-card flex items-center gap-2 p-1.5 bg-surface-container-high rounded border-l-4 border-primary cursor-pointer">
+<span class="text-[10px] font-bold truncate">Update Web - J. Rivas</span>
+</div>
+</div>
+</div>
+<div class="p-2 border-r border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">14</span>
+</div>
+<div class="p-2 border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">15</span>
+</div>
+<!-- Week 4 -->
+<div class="p-2 border-r border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">16</span>
+</div>
+<div class="p-2 border-r border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">17</span>
+</div>
+<div class="p-2 border-r border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">18</span>
+<div class="mt-2 space-y-1">
+<div class="task-card flex items-center gap-2 p-1.5 bg-surface-container-high rounded border-l-4 border-tertiary cursor-pointer">
+<span class="text-[10px] font-bold truncate">Inducción - S. Valencia</span>
+</div>
+</div>
+</div>
+<div class="p-2 border-r border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">19</span>
+</div>
+<div class="p-2 border-r border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">20</span>
+</div>
+<div class="p-2 border-r border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">21</span>
+</div>
+<div class="p-2 border-b border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">22</span>
+</div>
+<!-- Week 5 -->
+<div class="p-2 border-r border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">23</span>
+<div class="mt-2 space-y-1">
+<div class="task-card flex items-center gap-2 p-1.5 bg-surface-container-high rounded border-l-4 border-error cursor-pointer">
+<span class="text-[10px] font-bold truncate">Pago Impuestos - F. Mendoza</span>
+</div>
+</div>
+</div>
+<div class="p-2 border-r border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">24</span>
+</div>
+<div class="p-2 border-r border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">25</span>
+</div>
+<div class="p-2 border-r border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">26</span>
+</div>
+<div class="p-2 border-r border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">27</span>
+</div>
+<div class="p-2 border-r border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">28</span>
+</div>
+<div class="p-2 border-r border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">29</span>
+</div>
+<!-- Week 6 & Nov 1 -->
+<div class="p-2 border-r border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">30</span>
+</div>
+<div class="p-2 border-r border-outline-variant hover:bg-surface-container transition-colors">
+<span class="text-body-sm font-bold">31</span>
+</div>
+<div class="p-2 border-r border-outline-variant bg-surface-container-low/50 opacity-40">
+<span class="text-body-sm font-bold text-outline">1</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Sidebar Details -->
+<aside class="col-span-4 space-y-gutter">
+<!-- KPIs Month Summary -->
+<div class="bg-surface border border-outline-variant rounded-[14px] p-6">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6 syne-font">Resumen del mes</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant">
+<p class="font-label-caps text-label-caps text-outline mb-2">TOTAL</p>
+<p class="font-kpi-value text-kpi-value text-on-surface syne-font">42</p>
+</div>
+<div class="bg-secondary/10 p-4 rounded-xl border border-secondary/20">
+<p class="font-label-caps text-label-caps text-secondary mb-2">COMPLETADAS</p>
+<p class="font-kpi-value text-kpi-value text-secondary syne-font">28</p>
+</div>
+<div class="bg-primary/10 p-4 rounded-xl border border-primary/20">
+<p class="font-label-caps text-label-caps text-primary mb-2">EN CURSO</p>
+<p class="font-kpi-value text-kpi-value text-primary syne-font">12</p>
+</div>
+<div class="bg-error/10 p-4 rounded-xl border border-error/20">
+<p class="font-label-caps text-label-caps text-error mb-2">VENCIDAS</p>
+<p class="font-kpi-value text-kpi-value text-error syne-font">02</p>
+</div>
+</div>
+</div>
+<!-- Tareas de hoy -->
+<div class="bg-surface border border-outline-variant rounded-[14px] p-6">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6 syne-font">Tareas de hoy</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl border border-outline-variant">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">AM</div>
+<div class="flex-grow">
+<p class="text-body-sm font-bold text-on-surface">Briefing Proyecto</p>
+<p class="text-[11px] text-outline">Límite: 14:00 PM</p>
+</div>
+<span class="px-2 py-1 bg-primary text-white text-[10px] font-bold rounded uppercase">En curso</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl border border-outline-variant">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center font-bold">RC</div>
+<div class="flex-grow">
+<p class="text-body-sm font-bold text-on-surface">Cierre de Caja</p>
+<p class="text-[11px] text-outline">Límite: 20:00 PM</p>
+</div>
+<span class="px-2 py-1 bg-error text-white text-[10px] font-bold rounded uppercase">Vencida</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl border border-outline-variant">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold">LG</div>
+<div class="flex-grow">
+<p class="text-body-sm font-bold text-on-surface">Inventario</p>
+<p class="text-[11px] text-outline">Límite: 18:00 PM</p>
+</div>
+<span class="px-2 py-1 bg-secondary text-white text-[10px] font-bold rounded uppercase">Completada</span>
+</div>
+</div>
+</div>
+<!-- Leyenda -->
+<div class="bg-surface border border-outline-variant rounded-[14px] p-6">
+<h3 class="font-label-caps text-label-caps text-outline mb-4">LEYENDA DE ESTADOS</h3>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-body-sm">En curso</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="text-body-sm">Completada</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-error"></span>
+<span class="text-body-sm">Vencida</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-tertiary"></span>
+<span class="text-body-sm">Pendiente</span>
+</div>
+</div>
+</div>
+</aside>
+</main>
+<!-- Task Detail Drawer (Right) -->
+<div class="fixed inset-0 drawer-overlay z-[60] transition-opacity duration-300 opacity-0 hidden" id="drawer-overlay" onclick="toggleDrawer()"></div>
+<div class="fixed top-0 right-0 h-screen w-full max-w-md bg-surface z-[70] shadow-2xl transform transition-transform duration-300 ease-in-out p-8 flex flex-col translate-x-full" id="task-drawer">
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-headline-md text-headline-md text-on-surface syne-font">Detalle de Tarea</h2>
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors" onclick="toggleDrawer()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-grow space-y-6 overflow-y-auto pr-2 scrollbar-hide">
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-outline">NOMBRE DE LA TAREA</label>
+<input class="w-full border border-outline-variant rounded-xl p-3 focus:ring-2 focus:ring-primary focus:border-transparent" type="text" value="Mantenimiento IT Trimestral">
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-outline">RESPONSABLE</label>
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl border border-outline-variant">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">MR</div>
+<div class="flex-grow">
+<p class="text-body-sm font-bold text-on-surface">Marcos Rivera</p>
+<p class="text-[11px] text-outline">Supervisor Senior</p>
+</div>
+<button class="text-primary hover:bg-primary/10 p-2 rounded-full"><span class="material-symbols-outlined">edit</span></button>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-outline">DESCRIPCIÓN</label>
+<textarea class="w-full border border-outline-variant rounded-xl p-3 focus:ring-2 focus:ring-primary focus:border-transparent text-body-sm" rows="4">Revisión exhaustiva de servidores centrales, actualización de firewalls y limpieza de terminales de punto de venta en zona A.</textarea>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-outline">INICIO</label>
+<input class="w-full border border-outline-variant rounded-xl p-3 text-body-sm" type="date" value="2023-10-04">
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-outline">FIN</label>
+<input class="w-full border border-outline-variant rounded-xl p-3 text-body-sm" type="date" value="2023-10-04">
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-outline">ESTADO</label>
+<select class="w-full border border-outline-variant rounded-xl p-3 text-body-sm focus:ring-primary font-bold">
+<option class="text-primary font-bold" value="en-curso">En curso</option>
+<option class="text-secondary font-bold" value="completada">Completada</option>
+<option class="text-error font-bold" value="vencida">Vencida</option>
+<option class="text-tertiary font-bold" value="pendiente">Pendiente</option>
+</select>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant flex gap-4">
+<button class="flex-1 py-3 font-bold border border-outline-variant rounded-xl hover:bg-surface-container transition-colors" onclick="toggleDrawer()">Cancelar</button>
+<button class="flex-1 py-3 font-bold bg-primary text-on-primary rounded-xl hover:opacity-90 transition-all shadow-lg shadow-primary/20" onclick="toggleDrawer()">Guardar cambios</button>
+</div>
+</div>
+<script>
+    function toggleDrawer() {
+        const drawer = document.getElementById('task-drawer');
+        const overlay = document.getElementById('drawer-overlay');
+        const isHidden = drawer.classList.contains('translate-x-full');
+
+        if (isHidden) {
+            overlay.classList.remove('hidden');
+            setTimeout(() => {
+                overlay.classList.add('opacity-100');
+                drawer.classList.remove('translate-x-full');
+            }, 10);
+        } else {
+            overlay.classList.remove('opacity-100');
+            drawer.classList.add('translate-x-full');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+            }, 300);
+        }
+    }
+
+    // Interactive cards
+    document.querySelectorAll('.task-card').forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            card.style.transform = 'translateY(-2px) scale(1.02)';
+        });
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'translateY(0) scale(1)';
+        });
+        card.addEventListener('click', toggleDrawer);
+    });
+</script>
+
+
+</body></html>

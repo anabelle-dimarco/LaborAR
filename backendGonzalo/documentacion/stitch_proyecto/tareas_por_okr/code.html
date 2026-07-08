@@ -1,0 +1,430 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        :root {
+            --sidebar-width: 240px;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcf9f8;
+        }
+        .font-syne { font-family: 'Syne', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c7c4d7",
+                        "surface-bright": "#fcf9f8",
+                        "surface-dim": "#dcd9d9",
+                        "surface-variant": "#e5e2e1",
+                        "tertiary-fixed-dim": "#ffb77d",
+                        "surface-tint": "#494bd6",
+                        "on-tertiary-fixed": "#2f1500",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "primary": "#4648d4",
+                        "tertiary-fixed": "#ffdcc3",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-container-high": "#eae7e7",
+                        "secondary-fixed": "#7ffc97",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#002109",
+                        "tertiary-container": "#b15f00",
+                        "secondary": "#006e2d",
+                        "on-secondary-fixed-variant": "#005320",
+                        "surface-container-highest": "#e5e2e1",
+                        "inverse-surface": "#303030",
+                        "surface": "#fcf9f8",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-background": "#1b1b1c",
+                        "outline": "#767586",
+                        "on-surface": "#1b1b1c",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#7cf994",
+                        "surface-container": "#f0eded",
+                        "secondary-fixed-dim": "#62df7d",
+                        "on-surface-variant": "#464554",
+                        "primary-fixed": "#e1e0ff",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "inverse-primary": "#c0c1ff",
+                        "on-secondary-container": "#007230",
+                        "tertiary": "#8d4b00",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "background": "#fcf9f8",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#6063ee",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#07006c",
+                        "on-primary-container": "#fffbff",
+                        "on-tertiary-fixed-variant": "#6e3900"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "240px",
+                        "container-padding": "2rem",
+                        "stack-lg": "1.5rem",
+                        "stack-md": "1rem",
+                        "stack-sm": "0.5rem",
+                        "gutter": "1rem"
+                    },
+                    "fontFamily": {
+                        "kpi-value": ["Syne"],
+                        "headline-xl": ["Syne"],
+                        "headline-lg": ["Syne"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Syne"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "kpi-value": ["36px", {"lineHeight": "1", "fontWeight": "700"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width bg-surface-container-low border-r border-outline-variant flex flex-col z-50">
+<div class="px-6 py-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">LaborAR</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">Enterprise HR</p>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary-container/10 border-l-4 border-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-body-md text-body-md">Employees</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-body-md text-body-md">Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-md text-body-md">Payroll</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors mt-auto" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-outline-variant">
+<div class="flex items-center gap-3">
+<img alt="User" class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="Close-up professional portrait of a male executive with a warm, confident expression. He is wearing a charcoal suit and a crisp white shirt. The background is a blurred, high-end office environment with soft morning sunlight filtering through, following a clean and modern professional corporate aesthetic with neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL3qEB7HktoV88EEGs8-IckzxaJuRgTlWcZN7IGrwyzlEt7Ob_oQkbJhaTE-9m_vloBkdbjfzHbAxSfEpolb7fsLjZhi9puFEAdZNyPRyqZIfg-WbOWvC0bIguFsB4LKQ5WHAphDTtFPD3XQfVOAAbA1aQz5-9QZHJ82WxJuksN4p5Q4CICCrOoidaUr1XeLGmnNB5QAerGgu8SsUl8CJEgC0cG6cbgSetLIHMAiv5BvpCrThSGRe8JKZP3JS9Q0T6KbLX1ORDKA">
+<div>
+<p class="font-body-sm text-body-sm font-bold">Admin User</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant">OPERATIONS</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-sidebar-width flex-1 min-h-screen">
+<!-- TopNavBar -->
+<header class="h-16 px-gutter flex justify-between items-center bg-surface border-b border-outline-variant sticky top-0 z-40">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary text-body-sm" placeholder="Buscar empleados o tareas..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+</header>
+<div class="p-container-padding space-y-stack-lg">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Tareas por OKR</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Seguimiento operativo y alineación estratégica de empleados.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline text-on-surface-variant font-body-sm rounded-lg hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+                        Filtros Avanzados
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary font-body-sm rounded-lg hover:opacity-90 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                        Nueva Tarea
+                    </button>
+</div>
+</div>
+<!-- Bento Filters -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="md:col-span-1 bg-surface border border-outline-variant p-4 rounded-xl">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">EMPLEADO</p>
+<select class="w-full bg-transparent border-none p-0 focus:ring-0 font-body-md font-bold text-primary">
+<option>Todos los Empleados</option>
+<option>Elena Rodriguez</option>
+<option>Marcos Sastre</option>
+<option>Ana Belén</option>
+</select>
+</div>
+<div class="md:col-span-2 bg-surface border border-outline-variant p-4 rounded-xl">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">FILTRAR POR OKR</p>
+<div class="flex gap-2 overflow-x-auto pb-1">
+<span class="px-3 py-1 bg-primary text-on-primary text-[11px] font-bold rounded-full whitespace-nowrap cursor-pointer">Todos</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[11px] font-bold rounded-full whitespace-nowrap cursor-pointer hover:bg-outline-variant">Expansión Global</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[11px] font-bold rounded-full whitespace-nowrap cursor-pointer hover:bg-outline-variant">Retención de Talento</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[11px] font-bold rounded-full whitespace-nowrap cursor-pointer hover:bg-outline-variant">Eficiencia IT</span>
+</div>
+</div>
+<div class="md:col-span-1 bg-surface border border-outline-variant p-4 rounded-xl flex items-center justify-between">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">PROGRESO TOTAL</p>
+<p class="font-kpi-value text-kpi-value text-secondary">68%</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-[40px]">trending_up</span>
+</div>
+</div>
+<!-- Task List Table Pattern -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant">Empleado</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant">Tarea &amp; Descripción</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant">OKR Relacionado</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant">Estado</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="Professional studio headshot of a smiling Hispanic woman with sleek dark hair, wearing a modern minimalist white blouse. The lighting is soft and flattering, creating a premium light-mode atmosphere. The background is a clean, solid warm-off-white, emphasizing a high-end corporate identity with extreme precision and clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjN5ggtBcYUZcjRO0ZmtBlD-_Ye19zejj-NDZHqnRFrUhVnjdi0OV_NUDnh6YaGNkVED9p8kgJo5ZvmwquM-kTw0ydUsX2WsACOltdB4_zRCvd38MGIlZyk2mPUJBcVxJdIUp95sR844PoTD_uhPoe3rf1nSPzCDpaByI8WytntWFOdy8aNo-sVwPHNGvH9_jxQsdOwFLV7FMfLzZLIo1pFnJIegNGBXOxv1OqaYpVspHN9EkgvMXlAS-c13iIivTCbqA4kUBSEg">
+<div>
+<p class="font-body-sm font-bold">Elena Rodriguez</p>
+<p class="text-[12px] text-on-surface-variant">Product Manager</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="font-body-md font-bold text-on-surface">Finalizar Roadmap Q4</p>
+<p class="text-[13px] text-on-surface-variant max-w-xs truncate">Definir prioridades para el mercado Latam.</p>
+</td>
+<td class="px-6 py-5">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-lg text-[12px] font-bold">
+<span class="material-symbols-outlined text-[14px]">public</span>
+                                        Expansión Global
+                                    </div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-secondary shadow-[0_0_8px_rgba(0,110,45,0.4)]"></div>
+<span class="font-label-caps text-[11px] text-secondary">A TIEMPO</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="Portrait of a young European male professional in a light blue oxford shirt, looking thoughtfully past the camera. The setting is a bright, modern co-working space with large windows and industrial details. The lighting is natural and high-key, maintaining a clean and intentional corporate aesthetic consistent with a premium enterprise platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQ2cjRfp4faBTL3gMFOCZrS2FMoGQPTZEtjbEFhcby3D9af-gPvI84ME-w-rDOTGcqEK6ca8PoGTrtBB5Py1iFKfXIeTGKN3AjVnE6tws-P7x66TEYjpstHlHVEGXFmO9xdZ__lDPqgsP-ZI2FpfAuWUGFBF2m_VupIfhWre73KUoAnEtqqKupBMgLBLCETfkdmu7NtKUUv5SvnaO_pAan1dkRWdyLrYfRJrd9vGtsPS2wxCZwhy6RyU9IQi1X8gvGrHrBh4IOdA">
+<div>
+<p class="font-body-sm font-bold">Marcos Sastre</p>
+<p class="text-[12px] text-on-surface-variant">Senior Developer</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="font-body-md font-bold text-on-surface">Migración AWS S3</p>
+<p class="text-[13px] text-on-surface-variant max-w-xs truncate">Optimización de buckets de almacenamiento.</p>
+</td>
+<td class="px-6 py-5">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-primary-fixed text-on-primary-fixed-variant rounded-lg text-[12px] font-bold">
+<span class="material-symbols-outlined text-[14px]">terminal</span>
+                                        Eficiencia IT
+                                    </div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-error shadow-[0_0_8px_rgba(186,26,26,0.4)]"></div>
+<span class="font-label-caps text-[11px] text-error">RETRASADO</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="A sophisticated professional portrait of an African American woman wearing a tailored navy blazer and minimalist jewelry. She is smiling gently at the camera in a brightly lit, high-end office lobby. The visual style is crisp, modern, and high-performance, using a warm neutral palette to convey reliability and technological sophistication." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2li-SwFQyfycMv5JpGv5nzSbqinma-AMAnHtW-CGI1QIBwgxLps0QUGCYFd7I7wNH7nYZFTP-f7aphPUkCGT9EsULnLlG979uELquUv3jYtEmLarnLxTlQYA7yLvCAF7uB-XtNjVIzTl8isWxhS0H-juMKUXzsxlLQoA6mdAckSz1vkC9qMrjZ21TSqonCfSF0Od3G0vxQd7_5S49DRyI7EmxYNhTsZ6hz1QW-33ycL3I0vpf1G3HD4YVt1IhmjwyCxFF9gNA8w">
+<div>
+<p class="font-body-sm font-bold">Ana Belén</p>
+<p class="text-[12px] text-on-surface-variant">HR Specialist</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="font-body-md font-bold text-on-surface">Plan de Onboarding</p>
+<p class="text-[13px] text-on-surface-variant max-w-xs truncate">Revision de materiales para nuevos ingresos.</p>
+</td>
+<td class="px-6 py-5">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-secondary-fixed text-on-secondary-fixed-variant rounded-lg text-[12px] font-bold">
+<span class="material-symbols-outlined text-[14px]">diversity_3</span>
+                                        Retención de Talento
+                                    </div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-tertiary shadow-[0_0_8px_rgba(141,75,0,0.4)]"></div>
+<span class="font-label-caps text-[11px] text-tertiary">EN RIESGO</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-outline-variant flex items-center justify-center font-bold text-on-surface-variant">JR</div>
+<div>
+<p class="font-body-sm font-bold">Jorge Ruiz</p>
+<p class="text-[12px] text-on-surface-variant">Analista QA</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="font-body-md font-bold text-on-surface">Test de Regresión v2.4</p>
+<p class="text-[13px] text-on-surface-variant max-w-xs truncate">Pendiente de definir entorno de pruebas.</p>
+</td>
+<td class="px-6 py-5">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high text-on-surface-variant rounded-lg text-[12px] font-bold">
+<span class="material-symbols-outlined text-[14px]">sync_disabled</span>
+                                        Eficiencia IT
+                                    </div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-outline shadow-[0_0_8px_rgba(118,117,134,0.4)]"></div>
+<span class="font-label-caps text-[11px] text-outline">NO INICIADO</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Dashboard Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface border border-outline-variant p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-secondary/5 rounded-bl-full -mr-4 -mt-4 group-hover:scale-110 transition-transform"></div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider mb-2">Completado</p>
+<div class="flex items-end gap-2">
+<span class="font-syne text-[32px] font-bold text-secondary leading-none">12</span>
+<span class="font-body-sm text-on-surface-variant mb-1">tareas de 18</span>
+</div>
+</div>
+<div class="bg-surface border border-outline-variant p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-tertiary/5 rounded-bl-full -mr-4 -mt-4 group-hover:scale-110 transition-transform"></div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider mb-2">Próximas a vencer</p>
+<div class="flex items-end gap-2">
+<span class="font-syne text-[32px] font-bold text-tertiary leading-none">04</span>
+<span class="font-body-sm text-on-surface-variant mb-1">esta semana</span>
+</div>
+</div>
+<div class="bg-surface border border-outline-variant p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-error/5 rounded-bl-full -mr-4 -mt-4 group-hover:scale-110 transition-transform"></div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider mb-2">Bloqueadas</p>
+<div class="flex items-end gap-2">
+<span class="font-syne text-[32px] font-bold text-error leading-none">02</span>
+<span class="font-body-sm text-on-surface-variant mb-1">requieren atención</span>
+</div>
+</div>
+</div>
+</div>
+<footer class="p-8 text-center">
+<p class="font-label-caps text-[10px] text-outline opacity-50">LABORAR ENTERPRISE • OKR TASK MANAGEMENT v2.4.0</p>
+</footer>
+</main>
+<!-- FAB (Floating Action Button) -->
+<div class="fixed bottom-8 right-8">
+<button class="w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all group">
+<span class="material-symbols-outlined text-[28px] group-hover:rotate-90 transition-transform">add</span>
+</button>
+</div>
+<script>
+        // Simple micro-interaction for active tab simulation
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (!link.classList.contains('text-primary')) {
+                    document.querySelectorAll('nav a').forEach(l => {
+                        l.classList.remove('text-primary', 'bg-primary-container/10', 'border-l-4', 'border-primary');
+                        l.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high');
+                    });
+                    link.classList.add('text-primary', 'bg-primary-container/10', 'border-l-4', 'border-primary');
+                    link.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high');
+                }
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary/20');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary/20');
+        });
+    </script>
+</body></html>

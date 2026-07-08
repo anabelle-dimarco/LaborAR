@@ -1,0 +1,22 @@
+# Build
+target/
+build/
+*.class
+
+# Entorno
+.env
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Logs
+*.log
+
+# Archivos subidos (almacenamiento local de documentos)
+storage/
+

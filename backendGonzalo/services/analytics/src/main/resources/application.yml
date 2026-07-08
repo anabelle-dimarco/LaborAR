@@ -1,0 +1,21 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: analytics-service
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Valida la firma del token contra el JWKS del identity (defensa en profundidad).
+          jwk-set-uri: ${JWKS_URI:http://localhost:8088/oauth2/jwks}
+          issuer: laborar-identity
+
+# URLs de los microservicios de origen (agregador REST)
+laborar:
+  clients:
+    employees-url: ${EMPLOYEES_URL:http://localhost:8081}
+    attendance-url: ${ATTENDANCE_URL:http://localhost:8082}
+    permissions-url: ${PERMISSIONS_URL:http://localhost:8083}
+    okrs-url: ${OKRS_URL:http://localhost:8084}

@@ -1,0 +1,65 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: laborar-gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # El gateway valida la firma del token contra el JWKS del identity service.
+          jwk-set-uri: ${JWKS_URI:http://localhost:8088/oauth2/jwks}
+          issuer: laborar-identity
+  cloud:
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"          # TODO: restringir al dominio del front en prod
+            allowedMethods: [GET, POST, PATCH, PUT, DELETE, OPTIONS]
+            allowedHeaders: "*"
+      routes:
+        # ---- MS-1 Empleados ----
+        - id: employees-service
+          uri: ${EMPLOYEES_URI:http://localhost:8081}
+          predicates:
+            - Path=/api/v1/employees/**,/api/v1/areas/**,/api/v1/org-chart/**
+        # ---- MS-2 Asistencia + Horarios ----
+        - id: attendance-service
+          uri: ${ATTENDANCE_URI:http://localhost:8082}
+          predicates:
+            - Path=/api/v1/attendance/**,/api/v1/schedules/**
+        # ---- MS-3 Permisos ----
+        - id: permissions-service
+          uri: ${PERMISSIONS_URI:http://localhost:8083}
+          predicates:
+            - Path=/api/v1/permissions/**
+        # ---- MS-4 OKRs + Tareas ----
+        - id: okrs-service
+          uri: ${OKRS_URI:http://localhost:8084}
+          predicates:
+            - Path=/api/v1/objectives/**,/api/v1/key-results/**,/api/v1/check-ins/**,/api/v1/tasks/**,/api/v1/calendar/**,/api/v1/periods/**
+        # ---- MS-5 Analytics ----
+        - id: analytics-service
+          uri: ${ANALYTICS_URI:http://localhost:8085}
+          predicates:
+            - Path=/api/v1/analytics/**
+        # ---- Identity / Auth ----
+        - id: identity-service
+          uri: ${IDENTITY_URI:http://localhost:8088}
+          predicates:
+            - Path=/api/v1/auth/**,/oauth2/jwks
+
+# Configuración del filtro de autenticación del gateway
+laborar:
+  security:
+    enabled: ${GATEWAY_AUTH_ENABLED:true}    # validación de JWT activa (identity service ya existe)
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

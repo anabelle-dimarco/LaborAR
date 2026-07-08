@@ -1,0 +1,470 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#e1e0ff",
+                    "on-error-container": "#93000a",
+                    "primary": "#4648d4",
+                    "inverse-surface": "#303030",
+                    "surface-container-high": "#eae7e7",
+                    "secondary-fixed-dim": "#62df7d",
+                    "outline": "#767586",
+                    "on-secondary-fixed-variant": "#005320",
+                    "surface-tint": "#494bd6",
+                    "surface-dim": "#dcd9d9",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "on-surface-variant": "#464554",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb77d",
+                    "on-tertiary-fixed-variant": "#6e3900",
+                    "surface-variant": "#e5e2e1",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-fixed": "#2f1500",
+                    "background": "#fcf9f8",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f3f0ef",
+                    "tertiary-container": "#b15f00",
+                    "on-primary-container": "#fffbff",
+                    "inverse-primary": "#c0c1ff",
+                    "secondary": "#006e2d",
+                    "on-background": "#1b1b1c",
+                    "on-secondary-container": "#007230",
+                    "surface-container-highest": "#e5e2e1",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-bright": "#fcf9f8",
+                    "outline-variant": "#c7c4d7",
+                    "surface": "#fcf9f8",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "secondary-fixed": "#7ffc97",
+                    "primary-container": "#6063ee",
+                    "on-secondary-fixed": "#002109",
+                    "on-error": "#ffffff",
+                    "surface-container": "#f0eded",
+                    "secondary-container": "#7cf994",
+                    "tertiary-fixed": "#ffdcc3",
+                    "on-primary-fixed": "#07006c",
+                    "tertiary": "#8d4b00",
+                    "on-surface": "#1b1b1c",
+                    "on-tertiary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "1rem",
+                    "stack-lg": "1.5rem",
+                    "gutter": "1rem",
+                    "sidebar-width": "240px",
+                    "container-padding": "2rem",
+                    "stack-sm": "0.5rem"
+            },
+            "fontFamily": {
+                    "headline-md": ["Syne"],
+                    "body-md": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "headline-lg": ["Syne"],
+                    "body-sm": ["Inter"],
+                    "kpi-value": ["Syne"],
+                    "body-lg": ["Inter"],
+                    "headline-xl": ["Syne"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "kpi-value": ["36px", {"lineHeight": "1", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #fcf9f8;
+            color: #1b1b1c;
+            font-family: 'Inter', sans-serif;
+        }
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background: #c7c4d7;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background">
+<!-- SideNavBar (Shared Component) -->
+<aside class="w-[240px] h-screen fixed left-0 top-0 overflow-y-auto bg-surface-container-low border-r border-outline-variant flex flex-col p-stack-md z-50 sidebar-scroll">
+<div class="flex items-center gap-stack-sm mb-stack-lg px-2">
+<span class="material-symbols-outlined text-primary text-3xl">account_tree</span>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary leading-none">LaborAR</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant opacity-70">Enterprise HR</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1"><a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-highest rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-highest rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">badge</span>
+<span class="font-body-md text-body-md">Empleados</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-secondary-container bg-secondary-container rounded-xl border-l-4 border-primary scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-body-md text-body-md">Asistencia</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-highest rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-body-md text-body-md">Horarios</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-highest rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">event</span>
+<span class="font-body-md text-body-md">Calendario</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-highest rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-md text-body-md">Recursos</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-highest rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-body-md text-body-md">Flujos</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-highest rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">track_changes</span>
+<span class="font-body-md text-body-md">OKRs</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-highest rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-body-md text-body-md">Cursos</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-highest rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-body-md text-body-md">Permisos</span>
+</a></nav>
+<div class="mt-auto pt-stack-md border-t border-outline-variant"><div class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-highest rounded-xl transition-colors cursor-pointer">
+<span class="material-symbols-outlined">account_circle</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-bold">Marcos Rivera</span>
+<span class="text-[11px] opacity-70">Supervisor</span>
+</div>
+</div></div>
+</aside>
+<!-- TopNavBar (Shared Component) -->
+<header class="h-16 w-[calc(100%-240px)] fixed top-0 right-0 z-40 bg-background flex justify-between items-center px-container-padding">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-primary text-body-sm" placeholder="Buscar empleados o alertas..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-2">
+<img alt="Admin User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc8d8tFFYxwGkOq7Vqq5dvSMjmEYjQQUWy6OLWspqwOun2tnNpyyxFwEzAtrEdxx8cWPYHLRRh4wI1VKbTw3jJOxaHP7eK_3nRHIMUn19o9VnWHhqBcU51zQ9Nuuemy1SZNwiSViR9cGM1eo4bnCGfRyss5r5lgT4Sk6MQ-op7H8U79JHKVuWxZvvmo2HU4LXmbdoigHZWldT7kVxnHAshkhySYFBjmeg3cvsMem27gjZ5TA9r9aJ8U-ON6YysD2Hb54gheALRqA">
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[240px] mt-16 p-container-padding min-h-[calc(100vh-64px)]">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-stack-lg gap-4">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h2 class="font-headline-lg text-headline-lg">Alertas de Asistencia</h2>
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-full font-label-caps text-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                        14 alertas activas
+                    </span>
+</div>
+<p class="font-body-md text-on-surface-variant">Gestione irregularidades detectadas en tiempo real para mantener la integridad operativa.</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-xl font-label-caps text-label-caps hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined">filter_list</span>
+                    FILTRAR
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-xl font-label-caps text-label-caps hover:opacity-90 transition-all shadow-sm">
+<span class="material-symbols-outlined">download</span>
+                    REPORTE PDF
+                </button>
+</div>
+</div>
+<!-- Alerts Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Section 1: Entrada sin salida registrada -->
+<div class="flex flex-col gap-stack-md">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-1 h-6 bg-tertiary-container rounded-full"></div>
+<h3 class="font-headline-md text-body-lg font-bold">Entrada sin salida registrada</h3>
+</div>
+<!-- Card 1 -->
+<div class="bg-surface border border-outline-variant border-l-4 border-l-tertiary-container rounded-xl p-stack-md shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<img alt="Fernando" class="w-10 h-10 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZty_FD3FTw4ogX1PDnNdGHCeCeCL66vfYEWTv1vrlMZ2xgzfElkKHrAtXcPjBEIlvUaPw30ofAiZFo335OS-EprFjSsHaZ83i-SjGq03u7kUeyQ8zF1uUU9ljDPHz8lsCM91l-zBOuTUj5OGJDTtSsNm0W9dndtQLq5eeZJRnVG0vvAYGPTTofEGzZbT1SYX62lLkIYJbho-PtTBIxt3zLvcl0k-fUFucrMr57ziT-qU6iSe5FgdiFM6sRgEGj3NGJIUobIhwkQ">
+<div>
+<p class="font-body-md font-bold">Fernando</p>
+<p class="font-label-caps text-on-surface-variant opacity-60">12 Oct 2023</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary-container">schedule</span>
+</div>
+<div class="space-y-2 mb-6">
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant">Entrada:</span>
+<span class="font-medium">08:05 AM</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant">Salida:</span>
+<span class="text-error font-semibold italic">no registrada</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<button class="w-full py-2 bg-surface-container-highest text-on-surface rounded-lg font-label-caps text-[11px] hover:bg-outline-variant transition-colors" onclick="showToast('Salida manual cargada correctamente')">
+                            CARGAR SALIDA MANUAL
+                        </button>
+<button class="w-full py-2 border border-outline-variant text-on-surface-variant rounded-lg font-label-caps text-[11px] hover:bg-surface-container-low transition-colors" onclick="showToast('Marcación marcada como revisada')">
+                            MARCAR COMO REVISADO
+                        </button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface border border-outline-variant border-l-4 border-l-tertiary-container rounded-xl p-stack-md shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<img alt="Sofía Valencia" class="w-10 h-10 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbFOzPZn4L1m9Pzgek9zcZX9KcnYdFzbHtsI2hGv2zU6BRruqd6IVhhTpNTJVL2uMs9pRowzOYGXihMnQLTKxIY-xcuKRzOckGK2JpuDWgUNzQ4EGnT92fAIdpDoAy91ehUN8GOSPzdzPJ8Ocrw-6344E3MMAM7_HyOr5JMzvafiiS8S9oMkhD4GWuZ0UjduZt5igWyWnSEyjTx5C7z3C8c5JxGN4wc0PZk9MMKR4sOL84xbkE7VHXhqNmRbSmhpUbjLggF-_Kiw">
+<div>
+<p class="font-body-md font-bold">Sofía Valencia</p>
+<p class="font-label-caps text-on-surface-variant opacity-60">12 Oct 2023</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary-container">schedule</span>
+</div>
+<div class="space-y-2 mb-6">
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant">Entrada:</span>
+<span class="font-medium">09:15 AM</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant">Salida:</span>
+<span class="text-error font-semibold italic">no registrada</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<button class="w-full py-2 bg-surface-container-highest text-on-surface rounded-lg font-label-caps text-[11px] hover:bg-outline-variant transition-colors" onclick="showToast('Salida manual cargada correctamente')">
+                            CARGAR SALIDA MANUAL
+                        </button>
+<button class="w-full py-2 border border-outline-variant text-on-surface-variant rounded-lg font-label-caps text-[11px] hover:bg-surface-container-low transition-colors" onclick="showToast('Marcación marcada como revisada')">
+                            MARCAR COMO REVISADO
+                        </button>
+</div>
+</div>
+</div>
+<!-- Section 2: Ausencias sin permiso -->
+<div class="flex flex-col gap-stack-md">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-1 h-6 bg-error rounded-full"></div>
+<h3 class="font-headline-md text-body-lg font-bold">Ausencias sin permiso</h3>
+</div>
+<!-- Card 1 -->
+<div class="bg-surface border border-outline-variant border-l-4 border-l-error rounded-xl p-stack-md shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<img alt="Jorge Rivas" class="w-10 h-10 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9s_sVSJGxYeBpweo8laTO9tIlE_PJEbMLbDYXhqBiKVzG6osEOyd-PJFFzxxnaCoaWXt_SsIgfR_PjRMBsAvTqfZds_sVNIIdlpGbM7EjO_NzEp0QcJxlxL2_gdz3ZzV2AVdWWlOLx5l8EdJhqdlvdlzJB52Yjr8uDtioibtKsjueSSsxLZLUYb1AJBFQfznf_5HI37engn4MdpWFlxENmlDR-zEOKwZBq_xsFpFj4oNRb1fOotmtdn0oAAv_Tx7CEeu6O-q9iw">
+<div>
+<p class="font-body-md font-bold">Jorge Rivas</p>
+<p class="font-label-caps text-on-surface-variant opacity-60">Hoy, 13 Oct</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-error">person_off</span>
+</div>
+<div class="bg-error-container/20 rounded-lg p-3 mb-6">
+<p class="text-body-sm text-on-error-container font-medium">Ausencia detectada: Turno Mañana</p>
+<p class="text-[12px] text-on-error-container/70">Sin solicitud previa registrada.</p>
+</div>
+<div class="flex flex-col gap-2">
+<button class="w-full py-2 bg-error text-on-primary rounded-lg font-label-caps text-[11px] hover:opacity-90 transition-colors" onclick="showToast('Solicitud enviada al empleado')">
+                            SOLICITAR JUSTIFICACIÓN
+                        </button>
+<button class="w-full py-2 border border-error/30 text-error rounded-lg font-label-caps text-[11px] hover:bg-error-container/10 transition-colors" onclick="showToast('Permiso registrado extemporáneamente')">
+                            REGISTRAR PERMISO
+                        </button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface border border-outline-variant border-l-4 border-l-error rounded-xl p-stack-md shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<img alt="Adrian Morales" class="w-10 h-10 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQTMA0ELTxORb7O5tstpq5uY8RHCGoccNPFI7r7pwjkks2HTsFt112VY-tCItvNj6PiOdvJ8S2aonbJ60rNl8srhef0SXlAsj2fvogLbKgpVsdGGisrlfKSGHSVz1gfTD7fpvT_nEc_ERlvmzvsztQeMiqC1BjWzVywt_ywNxV34qN6QkyDUT4nnZS1D2uNQTNUad2zU9Gi1_xRGonIPnSrk0zfcHw4RFxi5uNUjFYJddF_c3lrrpMwkUzQXSed_CaqgQ_0iylpg">
+<div>
+<p class="font-body-md font-bold">Adrian Morales</p>
+<p class="font-label-caps text-on-surface-variant opacity-60">12 Oct 2023</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-error">person_off</span>
+</div>
+<div class="bg-error-container/20 rounded-lg p-3 mb-6">
+<p class="text-body-sm text-on-error-container font-medium">Falta injustificada acumulada</p>
+<p class="text-[12px] text-on-error-container/70">Segunda incidencia en el mes.</p>
+</div>
+<div class="flex flex-col gap-2">
+<button class="w-full py-2 bg-error text-on-primary rounded-lg font-label-caps text-[11px] hover:opacity-90 transition-colors" onclick="showToast('Solicitud enviada al empleado')">
+                            SOLICITAR JUSTIFICACIÓN
+                        </button>
+<button class="w-full py-2 border border-error/30 text-error rounded-lg font-label-caps text-[11px] hover:bg-error-container/10 transition-colors" onclick="showToast('Permiso registrado extemporáneamente')">
+                            REGISTRAR PERMISO
+                        </button>
+</div>
+</div>
+</div>
+<!-- Section 3: Marcaciones manuales pendientes -->
+<div class="flex flex-col gap-stack-md">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-1 h-6 bg-primary rounded-full"></div>
+<h3 class="font-headline-md text-body-lg font-bold">Marcaciones manuales</h3>
+</div>
+<!-- Card 1 -->
+<div class="bg-surface border border-outline-variant border-l-4 border-l-primary rounded-xl p-stack-md shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<img alt="Lucía Pineda" class="w-10 h-10 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW9lyRDGYC0quwv2wpoWPQdZQu84tvLRbSzdMCZNG3Ln0HXPgbwaDASDDA_PHRiFObf5wtiKTgn3Kt7GCE-_059SLCqypDo11RJUHoH0P5GNShAQfaLe5oniWj78vfQViNcwUiIE11NsXldRk2wClWEn7kTEHD0RQV8z5cjG6lFzNhrJzMnkvx2ipBHyKpwvH50ys9WhvbX_s-IhqcKFDTrp0OOB1qL6pcBnyhL7n8GOW8hC6LrVBzVHf0o0bi8nTGpJyfk3eAIQ">
+<div>
+<p class="font-body-md font-bold">Lucía Pineda</p>
+<p class="font-label-caps text-on-surface-variant opacity-60">11 Oct 2023</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary">edit_square</span>
+</div>
+<div class="mb-4">
+<label class="font-label-caps text-on-surface-variant mb-1 block">Justificación:</label>
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/30 italic text-body-sm text-on-surface-variant">
+                            "Falla de conexión en el biométrico central al ingreso."
+                        </div>
+</div>
+<div class="flex items-center justify-between mb-6">
+<div class="flex flex-col">
+<span class="font-label-caps text-on-surface-variant">H. Entrada:</span>
+<span class="text-body-sm font-semibold">08:00 AM</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant">trending_flat</span>
+<div class="flex flex-col text-right">
+<span class="font-label-caps text-on-surface-variant">H. Salida:</span>
+<span class="text-body-sm font-semibold">05:00 PM</span>
+</div>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-label-caps tracking-wider hover:opacity-90 transition-all shadow-md" onclick="showToast('Marcación manual guardada y validada')">
+                        GUARDAR Y VALIDAR
+                    </button>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface border border-outline-variant border-l-4 border-l-primary rounded-xl p-stack-md shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<img alt="Ricardo Castro" class="w-10 h-10 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOfaKdfdKOasfo2xphWvzBwtiP0P6-yBrin4VqvxCFF6pxFQVHH3cAHCL4b-3LLTXCMHLvEvtvTFDHnL2vUGM9Bx9w2sG1PJsRHHqDtjl800TnkHtUB4aotkvu6Pb0ISdDnGfLCc9-i-chq_vISVFPe0b2hD0E37alr3GCU_DRglPEyinWGMPGvcEr99oIBgnMpUVWA-9BHwi9bjQBaWGxdP8zFPCW3U2u_YtwIdhFukKfeSRwOH1fTNdUJLqZwfXkzY9riKIQlg">
+<div>
+<p class="font-body-md font-bold">Ricardo Castro</p>
+<p class="font-label-caps text-on-surface-variant opacity-60">10 Oct 2023</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary">edit_square</span>
+</div>
+<div class="mb-4">
+<label class="font-label-caps text-on-surface-variant mb-1 block">Justificación:</label>
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/30 italic text-body-sm text-on-surface-variant">
+                            "Comisión externa autorizada por gerencia comercial."
+                        </div>
+</div>
+<div class="flex items-center justify-between mb-6">
+<div class="flex flex-col">
+<span class="font-label-caps text-on-surface-variant">H. Entrada:</span>
+<span class="text-body-sm font-semibold">10:30 AM</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant">trending_flat</span>
+<div class="flex flex-col text-right">
+<span class="font-label-caps text-on-surface-variant">H. Salida:</span>
+<span class="text-body-sm font-semibold">07:30 PM</span>
+</div>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-label-caps tracking-wider hover:opacity-90 transition-all shadow-md" onclick="showToast('Marcación manual guardada y validada')">
+                        GUARDAR Y VALIDAR
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Toast Notification System -->
+<div class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 transition-all duration-300 z-[100] pointer-events-none" id="toast">
+<div class="bg-inverse-surface text-inverse-on-surface px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed">check_circle</span>
+<span class="font-body-md" id="toast-message">Acción completada con éxito</span>
+</div>
+</div>
+<!-- FAB for Global Action (Optional contextually) -->
+<button class="fixed bottom-8 right-8 bg-primary-container text-on-primary-container w-14 h-14 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center justify-center group" onclick="showToast('Actualizando datos en tiempo real...')">
+<span class="material-symbols-outlined group-hover:rotate-180 transition-transform duration-500">refresh</span>
+</button>
+<script>
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.innerText = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        // Mini interaction for sidebar hover states
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                navLinks.forEach(l => {
+                    l.classList.remove('bg-secondary-container', 'text-on-secondary-container', 'border-l-4', 'border-primary', 'scale-[0.98]');
+                    l.classList.add('text-on-surface-variant', 'hover:bg-surface-container-highest');
+                });
+                link.classList.add('bg-secondary-container', 'text-on-secondary-container', 'border-l-4', 'border-primary', 'scale-[0.98]');
+                link.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-highest');
+            });
+        });
+    </script>
+
+
+</body></html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>LaborAR - Marcación de Asesor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#e1e0ff",
+                        "on-error-container": "#93000a",
+                        "primary": "#4648d4",
+                        "inverse-surface": "#303030",
+                        "surface-container-high": "#eae7e7",
+                        "secondary-fixed-dim": "#62df7d",
+                        "outline": "#767586",
+                        "on-secondary-fixed-variant": "#005320",
+                        "surface-tint": "#494bd6",
+                        "surface-dim": "#dcd9d9",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-surface-variant": "#464554",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb77d",
+                        "on-tertiary-fixed-variant": "#6e3900",
+                        "surface-variant": "#e5e2e1",
+                        "surface-container-low": "#f6f3f2",
+                        "on-tertiary-fixed": "#2f1500",
+                        "background": "#fcf9f8",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#f3f0ef",
+                        "tertiary-container": "#b15f00",
+                        "on-primary-container": "#fffbff",
+                        "inverse-primary": "#c0c1ff",
+                        "secondary": "#006e2d",
+                        "on-background": "#1b1b1c",
+                        "on-secondary-container": "#007230",
+                        "surface-container-highest": "#e5e2e1",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-bright": "#fcf9f8",
+                        "outline-variant": "#c7c4d7",
+                        "surface": "#fcf9f8",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "secondary-fixed": "#7ffc97",
+                        "primary-container": "#6063ee",
+                        "on-secondary-fixed": "#002109",
+                        "on-error": "#ffffff",
+                        "surface-container": "#f0eded",
+                        "secondary-container": "#7cf994",
+                        "tertiary-fixed": "#ffdcc3",
+                        "on-primary-fixed": "#07006c",
+                        "tertiary": "#8d4b00",
+                        "on-surface": "#1b1b1c",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "1rem",
+                        "stack-lg": "1.5rem",
+                        "gutter": "1rem",
+                        "sidebar-width": "240px",
+                        "container-padding": "2rem",
+                        "stack-sm": "0.5rem"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Syne"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-lg-mobile": ["Syne"],
+                        "headline-lg": ["Syne"],
+                        "body-sm": ["Inter"],
+                        "kpi-value": ["Syne"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Syne"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "kpi-value": ["36px", { "lineHeight": "1", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pulse-animation {
+            box-shadow: 0 0 0 0 rgba(70, 72, 212, 0.4);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(70, 72, 212, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(70, 72, 212, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(70, 72, 212, 0); }
+        }
+    </style>
+<style>
+            @keyframes pulse-secondary {
+                0% { box-shadow: 0 0 0 0 rgba(0, 110, 45, 0.4); }
+                70% { box-shadow: 0 0 0 20px rgba(0, 110, 45, 0); }
+                100% { box-shadow: 0 0 0 0 rgba(0, 110, 45, 0); }
+            }
+        </style><style>
+            @keyframes pulse-secondary {
+                0% { box-shadow: 0 0 0 0 rgba(0, 110, 45, 0.4); }
+                70% { box-shadow: 0 0 0 20px rgba(0, 110, 45, 0); }
+                100% { box-shadow: 0 0 0 0 rgba(0, 110, 45, 0); }
+            }
+        </style><style>
+            @keyframes pulse-secondary {
+                0% { box-shadow: 0 0 0 0 rgba(0, 110, 45, 0.4); }
+                70% { box-shadow: 0 0 0 20px rgba(0, 110, 45, 0); }
+                100% { box-shadow: 0 0 0 0 rgba(0, 110, 45, 0); }
+            }
+        </style></head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- SideNavBar Shell -->
+<aside class="w-[240px] h-screen fixed left-0 top-0 overflow-y-auto bg-surface-container-low border-r border-outline-variant flex flex-col p-stack-md z-50">
+<div class="mb-10 px-stack-sm flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">work</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">LaborAR</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Enterprise HR</p>
+</div>
+</div>
+<nav class="flex-grow space-y-1"><a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">badge</span>
+<span class="font-body-md text-body-md">Empleados</span>
+</a>
+<a class="flex items-center px-6 py-3 border-l-4 border-primary bg-surface-container-high text-primary font-bold" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">event_available</span>
+<span class="font-body-md text-body-md">Asistencia</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">calendar_month</span>
+<span class="font-body-md text-body-md">Horarios</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">event</span>
+<span class="font-body-md text-body-md">Calendario</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">inventory_2</span>
+<span class="font-body-md text-body-md">Recursos</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">account_tree</span>
+<span class="font-body-md text-body-md">Flujos</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">track_changes</span>
+<span class="font-body-md text-body-md">OKRs</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">school</span>
+<span class="font-body-md text-body-md">Cursos</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">admin_panel_settings</span>
+<span class="font-body-md text-body-md">Permisos</span>
+</a></nav>
+<div class="mt-auto pt-4 border-t border-outline-variant"><div class="p-4 bg-surface-container-high rounded-xl flex items-center gap-3 mb-4">
+<img alt="Admin User Avatar" class="w-10 h-10 rounded-full border-2 border-primary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_T7HxrEmQt0wx3QoX3SbU-ol_m3dYbBl0d5dj5xC5Mf45fmLGoX93yoS6JNFRUjVAUmYlFq_MUjZ3wX0CqQ8OVrFz5RdvJA_G_VPxHkt5KXeSqjeB68wQTc8Aa8CFB366a9esyRqMvTpU6EXMvvxXViC2jFRHxY2gidweiroVBXPXF6pCoAPmgKAm6FXLRstKfg_P0b2ena68wv0gUPJ3FmaFLrP6W51R9SBZ8Iq12wmEpNK5nj_kofbfm0cLm4t_X_zWzRYZgQ">
+<div>
+<p class="font-body-sm text-body-sm font-bold text-on-surface">Juan Delgado</p>
+<p class="text-[11px] text-outline">Asesor Senior</p>
+</div>
+</div>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">account_circle</span>
+<span class="font-body-md text-body-md">Perfil</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-error">logout</span>
+<span class="font-body-md text-body-md text-error">Cerrar Sesión</span>
+</a></div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="h-16 w-[calc(100%-240px)] fixed top-0 right-0 z-40 bg-background flex justify-between items-center px-container-padding ml-sidebar-width">
+<div class="flex items-center flex-grow max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container border-none rounded-full text-body-sm focus:ring-2 focus:ring-primary" placeholder="Buscar empleados, documentos..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Shell -->
+<main class="ml-[240px] pt-16 h-screen overflow-y-auto">
+<div class="p-container-padding grid grid-cols-12 gap-gutter">
+<!-- Left Header -->
+<div class="col-span-12 mb-6">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Panel de Asistencia</h2>
+<p class="font-body-md text-on-surface-variant">Bienvenido de nuevo, <span class="font-bold">Juan Delgado</span>. Tu jornada te espera.</p>
+</div>
+<!-- Central: Punch Card Area -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-6">
+<div class="bg-surface border border-outline-variant rounded-xl p-10 flex flex-col items-center justify-center min-h-[500px] shadow-sm">
+<!-- Dynamic Button Area -->
+<div class="relative" id="punch-area">
+<!-- Default: Check-in State -->
+<button class="w-[200px] h-[200px] rounded-full bg-primary text-on-primary flex flex-col items-center justify-center gap-2 pulse-animation hover:scale-105 active:scale-95 transition-all duration-300" id="punch-btn" onclick="togglePunchState()">
+<span class="material-symbols-outlined text-[64px]" id="punch-icon" style="font-variation-settings: &quot;FILL&quot; 1;">login</span>
+<span class="font-headline-md text-headline-md" id="punch-text">Marcar Entrada</span>
+</button>
+</div>
+<!-- Timestamp -->
+<div class="mt-12 text-center">
+<div class="flex items-center justify-center gap-2 text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest">Generado por el sistema</span>
+</div>
+<div class="font-kpi-value text-kpi-value text-on-surface tabular-nums" id="live-clock">10:15:37</div>
+<div class="font-body-md text-on-surface-variant" id="live-date">Martes, 16 de junio de 2026</div>
+</div>
+<!-- Status Indicator -->
+<div class="mt-8 px-4 py-2 bg-surface-container rounded-full flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error animate-pulse"></div>
+<span class="font-body-sm text-on-surface-variant">Actualmente: <span class="font-bold">Fuera de turno</span></span>
+</div>
+</div>
+<!-- History Table (Bottom of central) -->
+<div class="bg-surface border border-outline-variant rounded-xl p-stack-lg shadow-sm">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-md text-headline-md">Últimas Marcaciones</h3>
+<button class="text-primary font-label-caps hover:underline">Ver todo el historial</button>
+</div>
+<div class="overflow-hidden border border-outline-variant rounded-lg">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant">
+<tr>
+<th class="px-4 py-3 font-label-caps">Fecha</th>
+<th class="px-4 py-3 font-label-caps">Entrada</th>
+<th class="px-4 py-3 font-label-caps">Salida</th>
+<th class="px-4 py-3 font-label-caps">Total Horas</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-4 py-4 text-body-sm">Viernes, 21 Jul</td>
+<td class="px-4 py-4 text-body-sm">08:58 AM</td>
+<td class="px-4 py-4 text-body-sm">06:05 PM</td>
+<td class="px-4 py-4 text-body-sm font-bold">9h 07m</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-4 py-4 text-body-sm">Jueves, 20 Jul</td>
+<td class="px-4 py-4 text-body-sm">09:12 AM</td>
+<td class="px-4 py-4 text-body-sm">06:30 PM</td>
+<td class="px-4 py-4 text-body-sm font-bold">9h 18m</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-4 py-4 text-body-sm">Miércoles, 19 Jul</td>
+<td class="px-4 py-4 text-body-sm">09:00 AM</td>
+<td class="px-4 py-4 text-body-sm">05:55 PM</td>
+<td class="px-4 py-4 text-body-sm font-bold">8h 55m</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right: Stats & Weekly -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<!-- Weekly Card -->
+<div class="bg-surface border border-outline-variant rounded-xl p-stack-lg shadow-sm">
+<h3 class="font-headline-md text-headline-md mb-6">Esta semana</h3>
+<div class="space-y-3">
+<!-- Monday (Today) -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-primary/10 border border-primary/20">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface flex flex-col items-center justify-center border border-outline-variant">
+<span class="text-[10px] font-label-caps text-on-surface-variant">LUN</span>
+<span class="text-body-md font-bold">24</span>
+</div>
+<span class="font-body-md font-medium">Hoy</span>
+</div>
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded-full font-label-caps text-[10px]">SIN DATOS</span>
+</div>
+<!-- Tuesday -->
+<div class="flex items-center justify-between p-3 rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface flex flex-col items-center justify-center border border-outline-variant">
+<span class="text-[10px] font-label-caps text-on-surface-variant">MAR</span>
+<span class="text-body-md font-bold">25</span>
+</div>
+<span class="font-body-md">Mañana</span>
+</div>
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded-full font-label-caps text-[10px]">PENDIENTE</span>
+</div>
+<!-- Past Days (Simulation) -->
+<div class="flex items-center justify-between p-3 rounded-xl opacity-60">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface flex flex-col items-center justify-center border border-outline-variant">
+<span class="text-[10px] font-label-caps text-on-surface-variant">VIE</span>
+<span class="text-body-md font-bold">21</span>
+</div>
+<span class="font-body-md">Viernes</span>
+</div>
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container rounded-full font-label-caps text-[10px]">PRESENTE</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-xl opacity-60">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface flex flex-col items-center justify-center border border-outline-variant">
+<span class="text-[10px] font-label-caps text-on-surface-variant">JUE</span>
+<span class="text-body-md font-bold">20</span>
+</div>
+<span class="font-body-md">Jueves</span>
+</div>
+<span class="px-3 py-1 bg-error-container/20 text-on-error-container rounded-full font-label-caps text-[10px]">AUSENTE</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-xl opacity-60">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface flex flex-col items-center justify-center border border-outline-variant">
+<span class="text-[10px] font-label-caps text-on-surface-variant">MIE</span>
+<span class="text-body-md font-bold">19</span>
+</div>
+<span class="font-body-md">Miércoles</span>
+</div>
+<span class="px-3 py-1 bg-primary-container/20 text-primary rounded-full font-label-caps text-[10px]">CON PERMISO</span>
+</div>
+</div>
+</div>
+<!-- KPI Quick View -->
+<div class="bg-surface border border-outline-variant rounded-xl p-stack-lg shadow-sm">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-4">Métricas del Mes</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-on-surface-variant">PUNTUALIDAD</span>
+<span class="font-kpi-value text-[28px] text-secondary">94%</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-on-surface-variant">HORAS EXTRA</span>
+<span class="font-kpi-value text-[28px] text-primary">12.5h</span>
+</div>
+</div>
+</div>
+<!-- Decorative Enterprise Image -->
+<div class="rounded-xl overflow-hidden relative aspect-video shadow-sm border border-outline-variant">
+
+
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Digital Clock Logic
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('es-ES', { hour12: false });
+            const dateString = now.toLocaleDateString('es-ES', { 
+                weekday: 'long', 
+                day: 'numeric', 
+                month: 'long', 
+                year: 'numeric' 
+            });
+            
+            document.getElementById('live-clock').textContent = timeString;
+            document.getElementById('live-date').textContent = dateString.charAt(0).toUpperCase() + dateString.slice(1);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Punch Toggle Logic
+        let isPunchedIn = false;
+        function togglePunchState() {
+            const btn = document.getElementById('punch-btn');
+            const icon = document.getElementById('punch-icon');
+            const text = document.getElementById('punch-text');
+            
+            isPunchedIn = !isPunchedIn;
+
+            if (isPunchedIn) {
+                btn.classList.remove('bg-primary', 'pulse-animation');
+                btn.classList.add('bg-secondary');
+                icon.textContent = 'logout';
+                text.textContent = 'Marcar Salida';
+                btn.style.boxShadow = "0 0 0 0 rgba(0, 110, 45, 0.4)";
+                // Update Pulse Color for secondary
+                btn.style.animation = "pulse-secondary 2s infinite";
+            } else {
+                btn.classList.remove('bg-secondary');
+                btn.classList.add('bg-primary', 'pulse-animation');
+                icon.textContent = 'login';
+                text.textContent = 'Marcar Entrada';
+                btn.style.animation = "pulse 2s infinite";
+            }
+        }
+
+        // Dynamic Animation Styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse-secondary {
+                0% { box-shadow: 0 0 0 0 rgba(0, 110, 45, 0.4); }
+                70% { box-shadow: 0 0 0 20px rgba(0, 110, 45, 0); }
+                100% { box-shadow: 0 0 0 0 rgba(0, 110, 45, 0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+
+
+
+</body></html>

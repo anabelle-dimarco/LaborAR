@@ -1,0 +1,375 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>LaborAR - Formulario de Permiso</title>
+<!-- Google Fonts: Syne & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#ffb77d",
+                    "on-primary-container": "#fffbff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#006e2d",
+                    "primary-container": "#6063ee",
+                    "secondary-fixed-dim": "#62df7d",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "on-tertiary-fixed": "#2f1500",
+                    "surface-container": "#f0eded",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#494bd6",
+                    "on-primary-fixed": "#07006c",
+                    "secondary-container": "#7cf994",
+                    "error": "#ba1a1a",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#dcd9d9",
+                    "surface-bright": "#fcf9f8",
+                    "inverse-primary": "#c0c1ff",
+                    "on-tertiary-container": "#fffbff",
+                    "primary-fixed": "#e1e0ff",
+                    "primary": "#4648d4",
+                    "tertiary-fixed": "#ffdcc3",
+                    "surface-container-highest": "#e5e2e1",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "on-secondary-fixed-variant": "#005320",
+                    "secondary-fixed": "#7ffc97",
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#f6f3f2",
+                    "on-surface-variant": "#464554",
+                    "on-surface": "#1b1b1c",
+                    "on-background": "#1b1b1c",
+                    "on-tertiary-fixed-variant": "#6e3900",
+                    "surface-variant": "#e5e2e1",
+                    "outline": "#767586",
+                    "inverse-surface": "#303030",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "outline-variant": "#c7c4d7",
+                    "background": "#fcf9f8",
+                    "on-secondary-container": "#007230",
+                    "on-secondary-fixed": "#002109",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#b15f00",
+                    "tertiary": "#8d4b00",
+                    "surface": "#fcf9f8",
+                    "surface-container-high": "#eae7e7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "1rem",
+                    "gutter": "1rem",
+                    "sidebar-width": "240px",
+                    "container-padding": "2rem",
+                    "stack-sm": "0.5rem",
+                    "stack-lg": "1.5rem"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "kpi-value": ["Syne"],
+                    "headline-lg-mobile": ["Syne"],
+                    "headline-xl": ["Syne"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Syne"],
+                    "headline-lg": ["Syne"],
+                    "label-caps": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "kpi-value": ["36px", {"lineHeight": "1", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            background-color: var(--background);
+            font-family: 'Inter', sans-serif;
+        }
+        .active-nav {
+            background-color: #6063ee; /* primary-container */
+            color: #fffbff; /* on-primary-container */
+            border-left: 4px solid #4648d4; /* primary */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SIDE BAR NAVIGATION -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width bg-surface-container flex flex-col py-stack-lg gap-stack-sm border-r border-outline-variant z-50">
+<div class="px-6 mb-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">LaborAR</h1>
+<p class="text-on-surface-variant font-body-sm">Enterprise Operations</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-body-sm">Empleados</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-sm">Asistencia</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-body-sm">Horarios</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-body-sm">Recursos</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-body-sm">Flujos</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="track_changes">track_changes</span>
+<span class="font-body-sm">OKRs</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-body-sm">Cursos</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 bg-primary-container text-on-primary-container border-l-4 border-primary scale-[0.98] transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-body-sm">Permisos</span>
+</a>
+</nav>
+<div class="px-6 pt-4 border-t border-outline-variant">
+<div class="flex items-center gap-3 py-2">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-xs">JD</div>
+<div class="overflow-hidden">
+<p class="font-body-sm font-semibold truncate">Juan Delgado</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Asesor Senior</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- MAIN CONTENT -->
+<main class="ml-[240px] w-[calc(100%-240px)] min-h-screen">
+<!-- TOP NAVIGATION BAR -->
+<header class="h-16 flex items-center justify-between px-8 bg-surface sticky top-0 z-40 border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Solicitud de Permiso</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:bg-surface-container-low p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:bg-surface-container-low p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="hover:bg-surface-container-low p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- CANVAS CONTENT -->
+<div class="p-8 max-w-7xl mx-auto">
+<div class="grid grid-cols-12 gap-8">
+<!-- FORM SECTION -->
+<div class="col-span-12 lg:col-span-8">
+<div class="bg-surface border border-outline-variant rounded-xl p-8 shadow-sm">
+<div class="mb-8">
+<h3 class="font-headline-md text-headline-md mb-2 text-on-surface">Detalles de la Solicitud</h3>
+<p class="font-body-md text-on-surface-variant">Complete la información requerida para procesar su ausencia programada.</p>
+</div>
+<form class="space-y-8">
+<!-- Basic Info -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-on-surface-variant uppercase">Fecha Solicitada</label>
+<input class="w-full h-12 px-4 rounded-[10px] border border-outline focus:ring-2 focus:ring-primary focus:border-primary bg-surface transition-all outline-none" type="date">
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-on-surface-variant uppercase">Motivo del Permiso</label>
+<select class="w-full h-12 px-4 rounded-[10px] border border-outline focus:ring-2 focus:ring-primary focus:border-primary bg-surface transition-all outline-none appearance-none">
+<option disabled="" selected="" value="">Seleccione un motivo</option>
+<option value="medical">Cita Médica</option>
+<option value="personal">Asuntos Personales</option>
+<option value="family">Emergencia Familiar</option>
+<option value="study">Examen / Estudio</option>
+<option value="other">Otro</option>
+</select>
+</div>
+</div>
+<!-- Additional Details -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-on-surface-variant uppercase">Detalles Adicionales</label>
+<textarea class="w-full p-4 rounded-[14px] border border-outline focus:ring-2 focus:ring-primary focus:border-primary bg-surface transition-all outline-none resize-none" placeholder="Proporcione una breve explicación del motivo de su solicitud..." rows="4"></textarea>
+</div>
+<!-- Recovery Proposal (Asymmetric visual block) -->
+<div class="bg-surface-container-low rounded-xl p-6 border border-primary/20 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16"></div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="history_toggle_off">history_toggle_off</span>
+<h4 class="font-headline-md text-lg font-bold text-on-surface">Propuesta de Recuperación de Horas</h4>
+</div>
+<p class="font-body-sm text-on-surface-variant mb-6">Indique cuándo y cómo planea compensar el tiempo solicitado para mantener la operatividad.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-on-surface-variant uppercase">Fecha de Recuperación</label>
+<input class="w-full h-12 px-4 rounded-[10px] border border-outline focus:ring-2 focus:ring-primary focus:border-primary bg-surface transition-all outline-none" type="date">
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-on-surface-variant uppercase">Cantidad de Horas</label>
+<div class="relative">
+<input class="w-full h-12 px-4 rounded-[10px] border border-outline focus:ring-2 focus:ring-primary focus:border-primary bg-surface transition-all outline-none" placeholder="0" type="number">
+<span class="absolute right-4 top-3 text-on-surface-variant font-body-sm">hs</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-end gap-4 pt-4">
+<button class="px-8 py-3 rounded-full font-body-md border border-outline text-on-surface hover:bg-surface-container-highest transition-colors" type="button">Cancelar</button>
+<button class="px-8 py-3 rounded-full font-body-md bg-primary text-on-primary hover:opacity-90 transition-opacity shadow-lg shadow-primary/20" type="submit">Enviar Solicitud</button>
+</div>
+</form>
+</div>
+</div>
+<!-- SUMMARY SIDEBAR -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<!-- Balance Card -->
+<div class="bg-surface border border-outline-variant rounded-xl p-8 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-label-caps text-on-surface-variant uppercase tracking-widest">Resumen de Saldo</h3>
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+</div>
+<div class="flex flex-col gap-1 mb-6">
+<span class="font-kpi-value text-kpi-value text-primary">12</span>
+<span class="font-body-md text-on-surface-variant">Días Disponibles</span>
+</div>
+<div class="space-y-4 pt-6 border-t border-outline-variant">
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-on-surface-variant">Total Anual</span>
+<span class="font-body-sm font-semibold">22 días</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-on-surface-variant">Consumidos</span>
+<span class="font-body-sm font-semibold">10 días</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 45%;"></div>
+</div>
+</div>
+</div>
+<!-- Policy Card -->
+<div class="bg-primary-container text-on-primary-container rounded-xl p-8 relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="font-headline-md text-lg mb-4">Recordatorio</h4>
+<p class="font-body-sm opacity-90 mb-6">Las solicitudes de permisos deben realizarse con al menos 48 horas de antelación para ser aprobadas automáticamente por el sistema de flujos.</p>
+<a class="inline-flex items-center gap-2 font-body-sm font-semibold hover:underline" href="#">
+                                Ver política completa
+                                <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<!-- Abstract Geometric pattern background -->
+<div class="absolute bottom-0 right-0 opacity-10 pointer-events-none">
+<svg fill="currentColor" height="150" viewBox="0 0 100 100" width="150">
+<circle cx="50" cy="50" r="40"></circle>
+<rect height="30" width="30" x="0" y="0"></rect>
+</svg>
+</div>
+</div>
+<!-- Previous Requests (Bento mini-item) -->
+<div class="bg-surface border border-outline-variant rounded-xl p-6">
+<h4 class="font-label-caps text-on-surface-variant uppercase mb-4">Últimas Solicitudes</h4>
+<div class="space-y-4">
+<div class="flex gap-4 items-center">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="medical_services">medical_services</span>
+</div>
+<div class="flex-1">
+<p class="font-body-sm font-semibold">Cita Médica</p>
+<p class="text-[12px] text-on-surface-variant">12 Oct 2023 • Aprobado</p>
+</div>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<div class="flex gap-4 items-center">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="home_work">home_work</span>
+</div>
+<div class="flex-1">
+<p class="font-body-sm font-semibold">Trámite DNI</p>
+<p class="text-[12px] text-on-surface-variant">05 Sep 2023 • Aprobado</p>
+</div>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action for Quick Help (Suppressed as per rules on task-focused screens, but adding a micro-interaction context) -->
+<div class="fixed bottom-8 right-8 bg-inverse-surface text-inverse-on-surface px-6 py-4 rounded-xl shadow-2xl translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-3" id="toast">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="check_circle">check_circle</span>
+<span class="font-body-sm">Su solicitud ha sido enviada con éxito.</span>
+</div>
+<script>
+        // Simple micro-interaction for form submission
+        const form = document.querySelector('form');
+        const toast = document.getElementById('toast');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Show toast
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            // Re-hide toast after 3 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        });
+
+        // Interactive focus states for the recovery block
+        const recoveryInputs = document.querySelectorAll('.bg-surface-container-low input');
+        recoveryInputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.closest('.bg-surface-container-low').classList.add('border-primary');
+                input.closest('.bg-surface-container-low').classList.remove('border-primary/20');
+            });
+            input.addEventListener('blur', () => {
+                input.closest('.bg-surface-container-low').classList.remove('border-primary');
+                input.closest('.bg-surface-container-low').classList.add('border-primary/20');
+            });
+        });
+    </script>
+
+
+</body></html>

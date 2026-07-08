@@ -1,0 +1,368 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Syne:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Syne:wght@100..900&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c7c4d7; border-radius: 10px; }
+        .glass-panel {
+            background: rgba(252, 249, 248, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb77d",
+                        "on-primary-container": "#fffbff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#006e2d",
+                        "primary-container": "#6063ee",
+                        "secondary-fixed-dim": "#62df7d",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "on-tertiary-fixed": "#2f1500",
+                        "surface-container": "#f0eded",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#494bd6",
+                        "on-primary-fixed": "#07006c",
+                        "secondary-container": "#7cf994",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#dcd9d9",
+                        "surface-bright": "#fcf9f8",
+                        "inverse-primary": "#c0c1ff",
+                        "on-tertiary-container": "#fffbff",
+                        "primary-fixed": "#e1e0ff",
+                        "primary": "#4648d4",
+                        "tertiary-fixed": "#ffdcc3",
+                        "surface-container-highest": "#e5e2e1",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-secondary-fixed-variant": "#005320",
+                        "secondary-fixed": "#7ffc97",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f6f3f2",
+                        "on-surface-variant": "#464554",
+                        "on-surface": "#1b1b1c",
+                        "on-background": "#1b1b1c",
+                        "on-tertiary-fixed-variant": "#6e3900",
+                        "surface-variant": "#e5e2e1",
+                        "outline": "#767586",
+                        "inverse-surface": "#303030",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f3f0ef",
+                        "outline-variant": "#c7c4d7",
+                        "background": "#fcf9f8",
+                        "on-secondary-container": "#007230",
+                        "on-secondary-fixed": "#002109",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#b15f00",
+                        "tertiary": "#8d4b00",
+                        "surface": "#fcf9f8",
+                        "surface-container-high": "#eae7e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "1rem",
+                        "gutter": "1rem",
+                        "sidebar-width": "240px",
+                        "container-padding": "2rem",
+                        "stack-sm": "0.5rem",
+                        "stack-lg": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "kpi-value": ["Syne"],
+                        "headline-lg-mobile": ["Syne"],
+                        "headline-xl": ["Syne"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Syne"],
+                        "headline-lg": ["Syne"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "kpi-value": ["36px", {"lineHeight": "1", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width bg-surface-container border-r border-outline-variant flex flex-col py-stack-lg gap-stack-sm z-50 h-screen">
+<div class="px-gutter mb-stack-lg flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-2xl" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">LaborAR</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enterprise Ops</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-gutter py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all group" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+<span class="font-body-sm text-body-sm">Dashboard</span>
+</a>
+<a class="flex items-center px-gutter py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all group" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="group">group</span>
+<span class="font-body-sm text-body-sm">Empleados</span>
+</a>
+<a class="flex items-center px-gutter py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all group" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-sm text-body-sm">Asistencia</span>
+</a>
+<a class="flex items-center px-gutter py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all group" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="event_note">event_note</span>
+<span class="font-body-sm text-body-sm">Horarios</span>
+</a>
+<a class="flex items-center px-gutter py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all group" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="inventory_2">inventory_2</span>
+<span class="font-body-sm text-body-sm">Recursos</span>
+</a>
+<a class="flex items-center px-gutter py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all group" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="account_tree">account_tree</span>
+<span class="font-body-sm text-body-sm">Flujos</span>
+</a>
+<a class="bg-primary-container text-on-primary-container border-l-4 border-primary flex items-center px-gutter py-3 scale-[0.98] transition-transform duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="track_changes">track_changes</span>
+<span class="font-body-sm text-body-sm">OKRs</span>
+</a>
+<a class="flex items-center px-gutter py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all group" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="school">school</span>
+<span class="font-body-sm text-body-sm">Cursos</span>
+</a>
+<a class="flex items-center px-gutter py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all group" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="verified_user">verified_user</span>
+<span class="font-body-sm text-body-sm">Permisos</span>
+</a>
+</nav>
+<div class="px-gutter pt-stack-lg mt-auto border-t border-outline-variant">
+<div class="flex items-center gap-3">
+<img alt="Avatar" class="w-10 h-10 rounded-full border border-primary/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFSIE9Kxn9nglJdWKmWPUpUJcZV_rW8brKzQZRRcS5tPKm2TODcCjWR7BPj7Fiye9GY3T0C3zYz8tb5s2Qq_lI4wNjqM_XD-iidKRuLMXX3A-1bf9ZN0C0nlCDXc7sZtWyVgAhI7Yt2Kgva6liyDFpRaoN5yzLigHSCriJ43k7irY2A-9SIMUWzCoyrBz66GUfjCpjgEycNolOjz5OBY6L-uljCj75VRwXAAmoBTrVuVYfOBniOQivOyVgsDFOUAfYs0lHmLD_tQ">
+<div class="overflow-hidden">
+<p class="font-body-sm font-bold text-on-surface truncate">Admin User</p>
+<p class="text-[10px] uppercase tracking-wider text-primary font-bold">Configuración</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar (Shared Component Integration) -->
+<header class="fixed top-0 right-0 h-16 bg-surface ml-[240px] max-w-[calc(100%-240px)] w-full flex justify-between items-center px-gutter border-b border-outline-variant z-40 transition-colors">
+<div class="flex items-center flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg py-2 pl-10 pr-4 focus:ring-2 focus:ring-primary/20 font-body-sm" placeholder="Buscar objetivos, equipos o KPIs..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant" title="Configuración">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-sidebar-width pt-16 p-stack-lg min-h-screen">
+<!-- Header & Top Actions -->
+<div class="flex justify-between items-end mb-stack-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Dirección Estratégica IMB Institute</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Ciclo de Objetivos: Q2 2026</p>
+</div>
+<div class="flex gap-stack-sm">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline rounded-lg font-body-sm hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="file_download">file_download</span>
+                    Exportar Reporte
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-body-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-lg" data-icon="add">add</span>
+                    Nuevo Objetivo Estratégico
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6 mb-stack-lg">
+<!-- Global Progress Donut (Large) -->
+<div class="col-span-12 lg:col-span-4 bg-surface border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-4">Progreso Global Q3</h3>
+<div class="relative flex items-center justify-center py-4">
+<!-- Custom SVG Donut -->
+<svg class="w-48 h-48 transform -rotate-90">
+<circle class="text-surface-container-high" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-width="14"></circle>
+<circle class="text-primary" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502.65" stroke-dashoffset="502.65" stroke-linecap="round" stroke-width="14"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center"><span class="font-kpi-value text-[48px] text-outline-variant">0%</span><span class="font-body-sm text-on-surface-variant">+Ciclo iniciado — sin datos cargados</span></div>
+</div>
+<div class="mt-6 space-y-3"><div class="flex justify-between items-center text-body-sm"><span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-secondary"></span> Saludable</span><span class="font-bold">72%</span></div><div class="flex justify-between items-center text-body-sm"><span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-tertiary"></span> Precaución</span><span class="font-bold">21%</span></div><div class="flex justify-between items-center text-body-sm"><span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-error"></span> En Riesgo</span><span class="font-bold">7%</span></div></div>
+</div>
+<!-- Strategic Alignment Bar Chart -->
+<div class="col-span-12 lg:col-span-8 bg-surface border border-outline-variant rounded-xl p-6">
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Alineación Estratégica</h3>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-primary-container text-on-primary-container text-[10px] rounded font-bold uppercase">KPI: Retención</span>
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] rounded font-bold uppercase">KPI: Eficiencia</span>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-4 pt-4">
+<!-- Bar 1 -->
+<div class="flex-1 flex flex-col items-center gap-3">
+<div class="w-full relative group">
+<div class="w-full bg-primary/10 rounded-t-lg h-56"></div>
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg transition-all duration-700" style="height: 85%"></div>
+</div>
+<span class="font-body-sm text-on-surface-variant">Op. Excelencia</span>
+</div>
+<!-- Bar 2 -->
+<div class="flex-1 flex flex-col items-center gap-3">
+<div class="w-full relative group">
+<div class="w-full bg-primary/10 rounded-t-lg h-56"></div>
+<div class="absolute bottom-0 w-full bg-primary/80 rounded-t-lg transition-all duration-700" style="height: 62%"></div>
+</div>
+<span class="font-body-sm text-on-surface-variant">Innovación</span>
+</div>
+<!-- Bar 3 -->
+<div class="flex-1 flex flex-col items-center gap-3">
+<div class="w-full relative group">
+<div class="w-full bg-primary/10 rounded-t-lg h-56"></div>
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg transition-all duration-700" style="height: 92%"></div>
+</div>
+<span class="font-body-sm text-on-surface-variant">Cultura</span>
+</div>
+<!-- Bar 4 -->
+<div class="flex-1 flex flex-col items-center gap-3">
+<div class="w-full relative group">
+<div class="w-full bg-primary/10 rounded-t-lg h-56"></div>
+<div class="absolute bottom-0 w-full bg-primary/60 rounded-t-lg transition-all duration-700" style="height: 48%"></div>
+</div>
+<span class="font-body-sm text-on-surface-variant">Sostenibilidad</span>
+</div>
+<!-- Bar 5 -->
+<div class="flex-1 flex flex-col items-center gap-3">
+<div class="w-full relative group">
+<div class="w-full bg-primary/10 rounded-t-lg h-56"></div>
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg transition-all duration-700" style="height: 78%"></div>
+</div>
+<span class="font-body-sm text-on-surface-variant">Expansión</span>
+</div>
+</div>
+</div>
+<!-- Objective Status by Department (Main Table) -->
+<div class="col-span-12 bg-surface border border-outline-variant rounded-xl overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center"><div class="flex flex-col gap-2"><div class="flex justify-between items-center"><h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Status de Objetivos por Departamento</h3></div><div class="flex flex-wrap items-center gap-4 text-[11px]"><span class="flex items-center gap-1 font-bold"><span class="w-2 h-2 rounded-full bg-secondary"></span> Verde (Alineado ≥ 70%)</span><span class="flex items-center gap-1 font-bold"><span class="w-2 h-2 rounded-full bg-tertiary"></span> Amarillo (40–69%)</span><span class="flex items-center gap-1 font-bold"><span class="w-2 h-2 rounded-full bg-error"></span> Rojo (&lt; 40%)</span><span class="flex items-center gap-1 font-bold"><span class="w-2 h-2 rounded-full bg-outline-variant"></span> Gris (Sin dato)</span></div></div></div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-caps text-[11px] uppercase">
+<th class="px-6 py-4">Departamento</th>
+<th class="px-6 py-4 text-center">Estado</th>
+<th class="px-6 py-4 text-center">Obj. Activos</th>
+<th class="px-6 py-4">Progreso Promedio</th>
+<th class="px-6 py-4 text-right">Tendencia</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant"><tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-4 font-bold text-on-surface">Dirección/Gerencia</td><td class="px-6 py-4"><div class="flex justify-center"><span class="w-3 h-3 rounded-full bg-outline-variant shadow-[0_0_8px_rgba(199,196,215,0.4)]"></span></div></td><td class="px-6 py-4 text-center font-body-sm">0</td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="flex-1 bg-surface-container-high h-2 rounded-full overflow-hidden"><div class="bg-outline-variant h-full w-[0%] transition-all"></div></div><span class="text-body-sm font-bold min-w-[32px]">0%</span></div></td><td class="px-6 py-4 text-right text-on-surface-variant font-bold text-body-sm"><div class="flex items-center justify-end gap-1"><span class="material-symbols-outlined text-sm" data-icon="horizontal_rule">horizontal_rule</span> 0%</div></td></tr><tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-4 font-bold text-on-surface">Comercial</td><td class="px-6 py-4"><div class="flex justify-center"><span class="w-3 h-3 rounded-full bg-outline-variant shadow-[0_0_8px_rgba(199,196,215,0.4)]"></span></div></td><td class="px-6 py-4 text-center font-body-sm">0</td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="flex-1 bg-surface-container-high h-2 rounded-full overflow-hidden"><div class="bg-outline-variant h-full w-[0%] transition-all"></div></div><span class="text-body-sm font-bold min-w-[32px]">0%</span></div></td><td class="px-6 py-4 text-right text-on-surface-variant font-bold text-body-sm"><div class="flex items-center justify-end gap-1"><span class="material-symbols-outlined text-sm" data-icon="horizontal_rule">horizontal_rule</span> 0%</div></td></tr><tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-4 font-bold text-on-surface">Growth</td><td class="px-6 py-4"><div class="flex justify-center"><span class="w-3 h-3 rounded-full bg-outline-variant shadow-[0_0_8px_rgba(199,196,215,0.4)]"></span></div></td><td class="px-6 py-4 text-center font-body-sm">0</td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="flex-1 bg-surface-container-high h-2 rounded-full overflow-hidden"><div class="bg-outline-variant h-full w-[0%] transition-all"></div></div><span class="text-body-sm font-bold min-w-[32px]">0%</span></div></td><td class="px-6 py-4 text-right text-on-surface-variant font-bold text-body-sm"><div class="flex items-center justify-end gap-1"><span class="material-symbols-outlined text-sm" data-icon="horizontal_rule">horizontal_rule</span> 0%</div></td></tr><tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-4 font-bold text-on-surface">Publicidad</td><td class="px-6 py-4"><div class="flex justify-center"><span class="w-3 h-3 rounded-full bg-outline-variant shadow-[0_0_8px_rgba(199,196,215,0.4)]"></span></div></td><td class="px-6 py-4 text-center font-body-sm">0</td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="flex-1 bg-surface-container-high h-2 rounded-full overflow-hidden"><div class="bg-outline-variant h-full w-[0%] transition-all"></div></div><span class="text-body-sm font-bold min-w-[32px]">0%</span></div></td><td class="px-6 py-4 text-right text-on-surface-variant font-bold text-body-sm"><div class="flex items-center justify-end gap-1"><span class="material-symbols-outlined text-sm" data-icon="horizontal_rule">horizontal_rule</span> 0%</div></td></tr><tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-4 font-bold text-on-surface">Marketing de Contenidos</td><td class="px-6 py-4"><div class="flex justify-center"><span class="w-3 h-3 rounded-full bg-outline-variant shadow-[0_0_8px_rgba(199,196,215,0.4)]"></span></div></td><td class="px-6 py-4 text-center font-body-sm">0</td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="flex-1 bg-surface-container-high h-2 rounded-full overflow-hidden"><div class="bg-outline-variant h-full w-[0%] transition-all"></div></div><span class="text-body-sm font-bold min-w-[32px]">0%</span></div></td><td class="px-6 py-4 text-right text-on-surface-variant font-bold text-body-sm"><div class="flex items-center justify-end gap-1"><span class="material-symbols-outlined text-sm" data-icon="horizontal_rule">horizontal_rule</span> 0%</div></td></tr><tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-4 font-bold text-on-surface">Desarrollo de Producto</td><td class="px-6 py-4"><div class="flex justify-center"><span class="w-3 h-3 rounded-full bg-outline-variant shadow-[0_0_8px_rgba(199,196,215,0.4)]"></span></div></td><td class="px-6 py-4 text-center font-body-sm">0</td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="flex-1 bg-surface-container-high h-2 rounded-full overflow-hidden"><div class="bg-outline-variant h-full w-[0%] transition-all"></div></div><span class="text-body-sm font-bold min-w-[32px]">0%</span></div></td><td class="px-6 py-4 text-right text-on-surface-variant font-bold text-body-sm"><div class="flex items-center justify-end gap-1"><span class="material-symbols-outlined text-sm" data-icon="horizontal_rule">horizontal_rule</span> 0%</div></td></tr><tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-4 font-bold text-on-surface">Atención al Cliente</td><td class="px-6 py-4"><div class="flex justify-center"><span class="w-3 h-3 rounded-full bg-outline-variant shadow-[0_0_8px_rgba(199,196,215,0.4)]"></span></div></td><td class="px-6 py-4 text-center font-body-sm">0</td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="flex-1 bg-surface-container-high h-2 rounded-full overflow-hidden"><div class="bg-outline-variant h-full w-[0%] transition-all"></div></div><span class="text-body-sm font-bold min-w-[32px]">0%</span></div></td><td class="px-6 py-4 text-right text-on-surface-variant font-bold text-body-sm"><div class="flex items-center justify-end gap-1"><span class="material-symbols-outlined text-sm" data-icon="horizontal_rule">horizontal_rule</span> 0%</div></td></tr><tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-4 font-bold text-on-surface">RRHH</td><td class="px-6 py-4"><div class="flex justify-center"><span class="w-3 h-3 rounded-full bg-outline-variant shadow-[0_0_8px_rgba(199,196,215,0.4)]"></span></div></td><td class="px-6 py-4 text-center font-body-sm">0</td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="flex-1 bg-surface-container-high h-2 rounded-full overflow-hidden"><div class="bg-outline-variant h-full w-[0%] transition-all"></div></div><span class="text-body-sm font-bold min-w-[32px]">0%</span></div></td><td class="px-6 py-4 text-right text-on-surface-variant font-bold text-body-sm"><div class="flex items-center justify-end gap-1"><span class="material-symbols-outlined text-sm" data-icon="horizontal_rule">horizontal_rule</span> 0%</div></td></tr><tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-4 font-bold text-on-surface">RRPP</td><td class="px-6 py-4"><div class="flex justify-center"><span class="w-3 h-3 rounded-full bg-outline-variant shadow-[0_0_8px_rgba(199,196,215,0.4)]"></span></div></td><td class="px-6 py-4 text-center font-body-sm">0</td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="flex-1 bg-surface-container-high h-2 rounded-full overflow-hidden"><div class="bg-outline-variant h-full w-[0%] transition-all"></div></div><span class="text-body-sm font-bold min-w-[32px]">0%</span></div></td><td class="px-6 py-4 text-right text-on-surface-variant font-bold text-body-sm"><div class="flex items-center justify-end gap-1"><span class="material-symbols-outlined text-sm" data-icon="horizontal_rule">horizontal_rule</span> 0%</div></td></tr><tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-4 font-bold text-on-surface">Responsabilidad Social</td><td class="px-6 py-4"><div class="flex justify-center"><span class="w-3 h-3 rounded-full bg-outline-variant shadow-[0_0_8px_rgba(199,196,215,0.4)]"></span></div></td><td class="px-6 py-4 text-center font-body-sm">0</td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="flex-1 bg-surface-container-high h-2 rounded-full overflow-hidden"><div class="bg-outline-variant h-full w-[0%] transition-all"></div></div><span class="text-body-sm font-bold min-w-[32px]">0%</span></div></td><td class="px-6 py-4 text-right text-on-surface-variant font-bold text-body-sm"><div class="flex items-center justify-end gap-1"><span class="material-symbols-outlined text-sm" data-icon="horizontal_rule">horizontal_rule</span> 0%</div></td></tr><tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-4 font-bold text-on-surface">TI/Sistemas</td><td class="px-6 py-4"><div class="flex justify-center"><span class="w-3 h-3 rounded-full bg-outline-variant shadow-[0_0_8px_rgba(199,196,215,0.4)]"></span></div></td><td class="px-6 py-4 text-center font-body-sm">0</td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="flex-1 bg-surface-container-high h-2 rounded-full overflow-hidden"><div class="bg-outline-variant h-full w-[0%] transition-all"></div></div><span class="text-body-sm font-bold min-w-[32px]">0%</span></div></td><td class="px-6 py-4 text-right text-on-surface-variant font-bold text-body-sm"><div class="flex items-center justify-end gap-1"><span class="material-symbols-outlined text-sm" data-icon="horizontal_rule">horizontal_rule</span> 0%</div></td></tr><tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-4 font-bold text-on-surface">Administración</td><td class="px-6 py-4"><div class="flex justify-center"><span class="w-3 h-3 rounded-full bg-outline-variant shadow-[0_0_8px_rgba(199,196,215,0.4)]"></span></div></td><td class="px-6 py-4 text-center font-body-sm">0</td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="flex-1 bg-surface-container-high h-2 rounded-full overflow-hidden"><div class="bg-outline-variant h-full w-[0%] transition-all"></div></div><span class="text-body-sm font-bold min-w-[32px]">0%</span></div></td><td class="px-6 py-4 text-right text-on-surface-variant font-bold text-body-sm"><div class="flex items-center justify-end gap-1"><span class="material-symbols-outlined text-sm" data-icon="horizontal_rule">horizontal_rule</span> 0%</div></td></tr></tbody>
+</table>
+</div>
+<!-- Bottom Sections -->
+<!-- Strategic Analysis -->
+<div class="col-span-12 lg:col-span-8 space-y-6"><div class="flex justify-between items-center mb-6"><h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Checklist de Alineación OKR</h3><span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[11px] rounded-full font-bold">0 / 11 COMPLETADOS</span></div><div class="grid grid-cols-1 md:grid-cols-3 gap-6"><!-- Estructura --><div class="bg-surface border border-outline-variant p-5 rounded-xl flex flex-col"><div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-primary" data-icon="account_tree">account_tree</span><span class="font-bold text-on-surface">1. Estructura</span></div><div class="space-y-3"><div class="flex items-start gap-3"><span class="material-symbols-outlined text-outline-variant mt-0.5" data-icon="check_box_outline_blank">check_box_outline_blank</span><span class="text-body-sm">Objetivos anuales definidos</span></div><div class="flex items-start gap-3"><span class="material-symbols-outlined text-outline-variant mt-0.5" data-icon="check_box_outline_blank">check_box_outline_blank</span><span class="text-body-sm">3-5 Objetivos por Área</span></div><div class="flex items-start gap-3"><span class="material-symbols-outlined text-outline-variant mt-0.5" data-icon="check_box_outline_blank">check_box_outline_blank</span><span class="text-body-sm">2-5 KRs por Objetivo</span></div></div></div><!-- Calidad --><div class="bg-surface border border-outline-variant p-5 rounded-xl flex flex-col"><div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-primary" data-icon="verified">verified</span><span class="font-bold text-on-surface">2. Calidad de KRs</span></div><div class="space-y-3"><div class="flex items-start gap-3"><span class="material-symbols-outlined text-outline-variant mt-0.5" data-icon="check_box_outline_blank">check_box_outline_blank</span><span class="text-body-sm">Resultados, no tareas</span></div><div class="flex items-start gap-3"><span class="material-symbols-outlined text-outline-variant mt-0.5" data-icon="check_box_outline_blank">check_box_outline_blank</span><span class="text-body-sm">Unitarios y cuantificables</span></div><div class="flex items-start gap-3"><span class="material-symbols-outlined text-outline-variant mt-0.5" data-icon="check_box_outline_blank">check_box_outline_blank</span><span class="text-body-sm">Ambiciosos pero reales</span></div><div class="flex items-start gap-3"><span class="material-symbols-outlined text-outline-variant mt-0.5" data-icon="check_box_outline_blank">check_box_outline_blank</span><span class="text-body-sm">Propiedad clara</span></div></div></div><!-- Alineaci3n --><div class="bg-surface border border-outline-variant p-5 rounded-xl flex flex-col"><div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-primary" data-icon="link">link</span><span class="font-bold text-on-surface">3. Alineación</span></div><div class="space-y-3"><div class="flex items-start gap-3"><span class="material-symbols-outlined text-outline-variant mt-0.5" data-icon="check_box_outline_blank">check_box_outline_blank</span><span class="text-body-sm">Horizontal entre Áreas</span></div><div class="flex items-start gap-3"><span class="material-symbols-outlined text-outline-variant mt-0.5" data-icon="check_box_outline_blank">check_box_outline_blank</span><span class="text-body-sm">Vertical con misión</span></div><div class="flex items-start gap-3"><span class="material-symbols-outlined text-outline-variant mt-0.5" data-icon="check_box_outline_blank">check_box_outline_blank</span><span class="text-body-sm">Fechas de revisión fijas</span></div><div class="flex items-start gap-3"><span class="material-symbols-outlined text-outline-variant mt-0.5" data-icon="check_box_outline_blank">check_box_outline_blank</span><span class="text-body-sm">Actualización semanal</span></div></div></div></div></div>
+<!-- Recent Activity Feed -->
+<div class="col-span-12 lg:col-span-4">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-6">Actividad Reciente</h3>
+<div class="bg-surface border border-outline-variant rounded-xl p-6">
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle">check_circle</span>
+</div>
+<div>
+<p class="text-body-sm text-on-surface"><span class="font-bold">Elena Ruiz</span> completó el KR "Lanzamiento API v2".</p>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold mt-1">Hace 2 horas</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="comment">comment</span>
+</div>
+<div>
+<p class="text-body-sm text-on-surface"><span class="font-bold">Roberto S.</span> comentó en "Estrategia de Retención".</p>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold mt-1">Hace 5 horas</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-error/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-error text-sm" data-icon="flag">flag</span>
+</div>
+<div>
+<p class="text-body-sm text-on-surface"><span class="font-bold">Sistema</span> marcó "Infraestructura Cloud" como En Riesgo.</p>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold mt-1">Ayer, 18:45</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="edit">edit</span>
+</div>
+<div>
+<p class="text-body-sm text-on-surface"><span class="font-bold">Admin</span> actualizó los pesos estratégicos del Q4.</p>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold mt-1">Ayer, 14:20</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 text-body-sm font-bold text-primary border border-primary/20 rounded-lg hover:bg-primary-container transition-colors">
+                        Ver todo el historial
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Hidden on this view per guidelines but available for quick tasks if needed elsewhere) -->
+<!-- Not rendering per: "You MUST suppress the FAB on Settings, Profile, Details, and Transactional screens." -->
+<script>
+        // Subtle micro-interaction for progress bars
+        document.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.bg-primary.h-full');
+            bars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.transition = 'width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                    bar.style.width = width;
+                }, 100);
+            });
+        });
+    </script>
+
+
+</body></html>

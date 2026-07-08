@@ -1,0 +1,40 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: employees-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/laborar_employees}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate          # el esquema lo gestiona Flyway, no Hibernate
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false           # buena práctica: no mantener la sesión JPA en la capa web
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  data:
+    web:
+      pageable:
+        default-page-size: 10      # tamaño de página por defecto (antes tomaba 20 de Spring)
+        max-page-size: 100         # tope para que el cliente no pida páginas gigantes
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Cada MS valida la firma del token contra el JWKS del identity (defensa en profundidad).
+          jwk-set-uri: ${JWKS_URI:http://localhost:8088/oauth2/jwks}
+          issuer: laborar-identity
+
+laborar:
+  storage:
+    base-path: ${STORAGE_PATH:./storage/documents}
